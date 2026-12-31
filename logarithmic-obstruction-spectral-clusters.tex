@@ -1,0 +1,2335 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[Logarithmic spectral clusters]
+{A logarithmic obstruction for spectral clusters}
+
+\author{Yitzchak Shmalo}
+
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew University
+of Jerusalem, Jerusalem, Israel. Work done while in research partnership
+with Axia (BRAG Research Partnership).}
+
+\date{30 December 2026}
+
+\subjclass[2020]{58J50, 35P20, 37D40}
+
+\keywords{Laplace eigenfunctions, triple products, spectral clusters,
+negative curvature, geodesic flow}
+
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Let \(u\) be a normalized Laplace eigenfunction of frequency
+\(\lambda\) on a closed negatively curved surface. Fix
+\(0<\alpha<1/2\) and put \(N=\lambda^\alpha\).
+For every fixed \(0<d<e\leq1\) we prove that the sum of
+\(\sqrt{1+\lambda_j^2}\,|\langle e_j u,v_k\rangle|^2\)
+over \(dN<\lambda_j<eN\) and
+\(|\nu_k-\lambda|\leq W/\log\lambda\) is at least
+\(cN^2/\log\lambda\), for a sufficiently large fixed \(W\).
+The estimate is uniform in the choice of \(u\), including within
+a multiple eigenspace. The proof expresses the sum through a
+positive measure on the unit tangent bundle and bounds the negative
+contribution of each short interval of return times by comparison
+for perpendicular Jacobi fields.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+
+\section{Introduction}\label{sec:intro}
+
+The expansion of a product of two Laplace eigenfunctions in a third
+eigenbasis gives a family of coefficients indexed by three frequencies.
+One can ask how much of its squared norm remains close to the frequency
+of one of the factors when the frequency of the other factor grows more
+slowly.
+
+Wyman \cite[Theorem~1.5]{Wyman} obtained an asymptotic formula for the
+jointly smoothed measure of squared triple products on fixed
+triangle-good cones. In the range considered here the three
+frequencies, divided by the largest one, approach a permutation of
+\((0,1,1)\). Moreover, one of the high-frequency eigenfunctions is
+specified individually. Schubert \cite[Theorem~2]{Schubert} gave
+upper bounds for averages of off-diagonal matrix elements of a fixed
+observable in logarithmic energy windows under quantitative
+ergodicity hypotheses. We seek a lower bound for one eigenfunction
+with a family of observables whose frequencies grow with its own.
+
+The following theorem states the estimate in ordinary frequency.
+All eigenbases are orthonormal for normalized Riemannian volume.
+
+\begin{theorem}\label{thm:band}
+Let \(M\) be a closed smooth Riemannian surface of strictly negative
+curvature. Let \(e_j\) be a real Laplace eigenbasis and \(v_k\) any
+complex Laplace eigenbasis, with frequencies \(\lambda_j\) and
+\(\nu_k\), respectively. Fix \(0<\alpha<1/2\) and \(0<d<e\leq1\).
+There are constants \(W,c>0\) such that every normalized eigenfunction
+\(u\) of sufficiently large frequency \(\lambda\) satisfies
+\begin{equation}\label{eq:band}
+ \sum_{dN<\lambda_j<eN}\sqrt{1+\lambda_j^2}
+ \sum_{|\nu_k-\lambda|\leq W/\log\lambda}
+       |\langle e_j u,v_k\rangle|^2
+ \geq \frac{cN^2}{\log\lambda},
+ \qquad N=\lambda^\alpha .
+\end{equation}
+The constants are independent of the choice of \(u\) in its
+eigenspace. The sum in \eqref{eq:band} is \(O(N^2)\).
+\end{theorem}
+
+Thus the logarithm of the sum in \eqref{eq:band}, divided by
+\(\log N\), tends to two. The individual diagonal sum is
+\[
+ \sum_{dN<\lambda_j<eN}\sqrt{1+\lambda_j^2}
+       |\langle e_j u,u\rangle|^2 .
+\]
+\phantomsection\label{nt:complex}Write \(\mathbb C\) for the field of complex numbers.
+For each \(j\), the orthogonal projection of \(e_j u\) onto
+\(\mathbb C u\) has squared norm \(|\langle e_j u,u\rangle|^2\).
+Since the cluster contains the entire eigenspace of \(u\), this
+is bounded by the inner sum in \eqref{eq:band}, even when the
+chosen basis \((v_k)\) does not contain \(u\). Consequently this
+positive enlargement cannot give an upper bound of subpower
+growth for the diagonal sum. The theorem gives no corresponding
+lower bound for that sum and leaves open the case of an
+arbitrarily prescribed positive window constant.
+
+There are two time intervals in the proof. Fourier inversion gives
+an interval of length proportional to \(\log\lambda\). Approximate
+invariance of a positive measure allows an average over a longer
+interval, also of length proportional to \(\log\lambda\). The
+contribution near time zero is positive. Each of the other short
+intervals has a negative contribution bounded independently of the
+length of the averaging interval before division by that length.
+
+Sections~\ref{sec:lift} and \ref{sec:row} construct the measure and
+prove the spectral approximation. Section~\ref{sec:geometry} gives
+the geometric estimate. Section~\ref{sec:proof} combines the two
+time intervals.
+
+\section{Model}\label{sec:model}
+
+Let \phantomsection\label{nt:M}\(M\) be a closed smooth surface,
+initially connected. Write
+\phantomsection\label{nt:metric}\(g\) for its Riemannian metric and
+\phantomsection\label{nt:curvature}\(K\) for its Gaussian curvature.
+Choose \phantomsection\label{nt:kappa}\(\kappa>0\) so that
+\phantomsection\label{nt:kappasq}\(K\leq-\kappa^2\).
+Write \phantomsection\label{nt:distance}\(d_g\) for Riemannian
+distance and \phantomsection\label{nt:inj}\(\operatorname{inj}(M)\)
+for the injectivity radius.
+
+Let \phantomsection\label{nt:volume}\(dV_g\) be Riemannian volume
+and write \phantomsection\label{nt:volop}\(\operatorname{vol}_g\)
+for the associated measure. Put
+\phantomsection\label{nt:area}\(A=\operatorname{vol}_g(M)\) and let
+\phantomsection\label{nt:measure}\(m\) be the probability measure
+with \phantomsection\label{nt:dm}\(dm=dV_g/A\).
+For functions \phantomsection\label{nt:f1}\(f_1\) and
+\phantomsection\label{nt:f2}\(f_2\) in
+\phantomsection\label{nt:Ltwo}\(L^2(M,dm)\), the inner product
+\phantomsection\label{nt:inner}\(\langle f_1,f_2\rangle
+=\int_M f_1\overline{f_2}\,dm\) is linear in its first argument.
+Write \phantomsection\label{nt:norm}\(\|\cdot\|_2\) for the
+corresponding norm, or for the Lebesgue \(L^2\) norm in
+half-density coordinates.
+
+Let \phantomsection\label{nt:laplacian}\(\Delta\) be the nonnegative
+Laplace--Beltrami operator. Take a real or complex eigenfunction
+\phantomsection\label{nt:eigenfunction}\(u\) with \(\|u\|_2=1\).
+Its frequency is \phantomsection\label{nt:lambda}\(\lambda>1\),
+and its eigenvalue is
+\phantomsection\label{nt:lambdasq}\(\lambda^2\), so that
+\(\Delta u=\lambda^2u\).
+
+Let \phantomsection\label{nt:ej}\((e_j)\) be a real orthonormal
+eigenbasis. Its frequencies are
+\phantomsection\label{nt:lj}\(\lambda_j\), with eigenvalues
+\phantomsection\label{nt:ljsq}\(\lambda_j^2\) given by
+\(\Delta e_j=\lambda_j^2e_j\). Let
+\phantomsection\label{nt:vk}\((v_k)\) be a complex orthonormal
+eigenbasis. Its frequencies are
+\phantomsection\label{nt:nuk}\(\nu_k\), with eigenvalues
+\phantomsection\label{nt:nuksq}\(\nu_k^2\) given by
+\(\Delta v_k=\nu_k^2v_k\).
+The indices \phantomsection\label{nt:jindex}\(j\) and
+\phantomsection\label{nt:kindex}\(k\) enumerate the two bases.
+Frequencies are nonnegative and are listed with multiplicity.
+
+Fix \phantomsection\label{nt:alpha}\(0<\alpha<1/2\).
+The semiclassical parameter is
+\phantomsection\label{nt:h}\(h=\lambda^{-1}\).
+The spatial scale is \phantomsection\label{nt:N}\(N\), given by
+\phantomsection\label{nt:lalpha}\(\lambda^\alpha=N\).
+Its square is \phantomsection\label{nt:Nsq}\(N^2=\lambda^{2\alpha}\).
+The corresponding length scale is
+\phantomsection\label{nt:Ninv}\(N^{-1}\), with area scale
+\phantomsection\label{nt:Ninvsq}\(N^{-2}\).
+Put \phantomsection\label{nt:H}\(H=\log\lambda\), where
+\phantomsection\label{nt:log}\(\log\) denotes the natural logarithm.
+
+Write \phantomsection\label{nt:cinfty}\(C_c^\infty\) for the space
+of smooth compactly supported functions. Let
+\phantomsection\label{nt:b}\(b\in C_c^\infty((0,\infty))\) be
+nonnegative and nonzero. Set
+\phantomsection\label{nt:sk}\(s_k=(\nu_k^2-\lambda^2)/(2\lambda)\).
+For a real spectral variable
+\phantomsection\label{nt:s}\(s\), write
+\phantomsection\label{nt:dirac}\(\delta_s\) for unit mass at \(s\).
+Define the positive spectral row measure
+\phantomsection\label{nt:R}\(R_{u,N}\) by
+\begin{equation}\label{eq:row}
+ R_{u,N}=\frac1N\sum_{j,k} b(\lambda_j/N)
+              |\langle e_j u,v_k\rangle|^2\delta_{s_k}.
+\end{equation}
+This is a finite measure by Parseval's identity and the compact
+support of \(b\). For an integrable function \(f\) we write
+\phantomsection\label{nt:Rtest}\(R_{u,N}(f)=\int f\,dR_{u,N}\).
+Summing over complete eigenspaces makes the measure independent of
+the choices of the two bases.
+
+\begin{theorem}\label{thm:row}
+For each \(M,g,\alpha,b\) as above there are a window constant
+\phantomsection\label{nt:W}\(W>0\) and a lower bound constant
+\phantomsection\label{nt:c0}\(c_0>0\) such that every sufficiently
+high normalized eigenfunction satisfies
+\begin{equation}\label{eq:lower}
+ R_{u,N}([-W/H,W/H])\geq c_0/H .
+\end{equation}
+\end{theorem}
+
+The lower spatial endpoint \phantomsection\label{nt:d}\(d\)
+and upper endpoint \phantomsection\label{nt:e}\(e\) in
+Theorem~\ref{thm:band} satisfy \(0<d<e\leq1\).
+The constant \phantomsection\label{nt:cband}\(c>0\) in
+\eqref{eq:band} may depend on these endpoints as well as on
+\(M,g,\alpha\). The window
+constant may increase on passing from \eqref{eq:lower} to
+\eqref{eq:band}.
+
+Write \phantomsection\label{nt:SM}\(SM\) for the unit tangent
+bundle, identified with the unit cotangent bundle by the metric.
+Write \phantomsection\label{nt:pi}\(\pi\) for base projection.
+A point of \(SM\) has base point
+\phantomsection\label{nt:x}\(x\) and unit velocity
+\phantomsection\label{nt:velocity}\(v\).
+For the time variable \phantomsection\label{nt:t}\(t\), let
+\phantomsection\label{nt:flow}\(\varphi_t\) denote the unit-speed
+geodesic flow, with generator
+\phantomsection\label{nt:X}\(X\). Velocity reversal is
+\phantomsection\label{nt:reversal}\(\iota(x,v)=(x,-v)\).
+For an initial phase point \phantomsection\label{nt:z}\(z\in SM\)
+the geodesic is
+\phantomsection\label{nt:cz}\(c_z(t)=\pi\varphi_tz\).
+Fix a smooth Riemannian distance
+\phantomsection\label{nt:dsm}\(d_{SM}\) on \(SM\).
+
+Our time Fourier transform uses the kernel
+\phantomsection\label{nt:fourier}\(e^{its}\), with
+\phantomsection\label{nt:imag}\(i^2=-1\). The inversion formulas are
+\[
+ f(s)=\int_{\mathbb R}a(t)e^{its}\,dt,\qquad
+ a(t)=\frac1{2\pi}\int_{\mathbb R}f(s)e^{-its}\,ds .
+\]
+The symbol \phantomsection\label{nt:convolution}\(*\) denotes
+convolution with respect to Lebesgue measure in the indicated
+variables.
+
+In the Euclidean plane
+\phantomsection\label{nt:Rtwo}\(\mathbb R^2\), with Fourier variable
+\phantomsection\label{nt:zeta}\(\zeta\), define the radial Schwartz
+function \phantomsection\label{nt:F}\(F\) by
+\begin{equation}\label{eq:F}
+ F(|z|)=\frac{A}{(2\pi)^2}
+   \int_{\mathbb R^2}e^{iz\cdot\zeta}b(|\zeta|)\,d\zeta .
+\end{equation}
+Here \(z\) is a Euclidean displacement. Along a line at signed
+distance \(x\) from the origin, write
+\phantomsection\label{nt:rline}\(r\) for the line coordinate, so
+the squared radius is
+\phantomsection\label{nt:rsq}\(r^2+x^2\).
+The line integral \phantomsection\label{nt:G}\(G\) is
+\begin{equation}\label{eq:G}
+ G(x)=\int_{\mathbb R}F(\sqrt{r^2+x^2})\,dr
+     =\frac A\pi\int_0^\infty b(s)\cos(sx)\,ds .
+\end{equation}
+The second equality follows by one-dimensional Fourier inversion
+in the first coordinate of \eqref{eq:F}.
+In particular, \phantomsection\label{nt:cb}\(c_b=G(0)>0\).
+The identity \(\int_{\mathbb R^2}F(|z|)\,dz=Ab(0)=0\), together
+with \(F(0)>0\), shows why the sign of \(F\) itself needs attention.
+
+Throughout, \phantomsection\label{nt:constants}\(C\) denotes a finite
+positive constant which may change between occurrences, and
+\phantomsection\label{nt:Cinv}\(C^{-1}\) denotes its reciprocal.
+Subscripts indicate additional dependence. In particular,
+\phantomsection\label{nt:Cb}\(C_b\) may depend on the spatial
+weight. The notation \phantomsection\label{nt:orders}\(O(B)\)
+means a bound in absolute value by \(CB\), and
+\phantomsection\label{nt:lesssim}\(\lesssim\) denotes an inequality
+up to such a constant. A term
+\phantomsection\label{nt:smallo}\(o(1)\) tends to zero as
+\(\lambda\to\infty\). All estimates concerning eigenfunctions are
+uniform over the unit sphere of the eigenspace.
+
+The decay exponent \phantomsection\label{nt:D}\(D\) can be taken
+arbitrarily large unless a range is specified. We write
+\phantomsection\label{nt:CD}\(C_D\) for a constant depending on
+this exponent and \phantomsection\label{nt:OD}\(O_D(B)\) for
+a bound in absolute value by \(C_DB\).
+A coordinate multi-index is denoted by
+\phantomsection\label{nt:beta}\(\beta\), and
+\phantomsection\label{nt:derivatives}\(\partial^\beta\) is its
+coordinate derivative. For a nonnegative integer
+\phantomsection\label{nt:rorder}\(r\), write
+\phantomsection\label{nt:partialr}\(\partial^r\) for any derivative
+of total order \(r\), with constants
+\phantomsection\label{nt:Cr}\(C_r\) allowed to depend on the order.
+At spatial frequency \(N\) the derivative scale of order \(r\)
+is \phantomsection\label{nt:Nr}\(N^r\).
+
+All chart seminorms use fixed finite covers and cutoffs.
+The norm \phantomsection\label{nt:supnorm}\(\|\cdot\|_\infty\)
+is the supremum norm. The norm
+\phantomsection\label{nt:Cone}\(\|\cdot\|_{C^1}\) includes this
+norm and the supremum norms of first derivatives.
+
+\section{A common positive lift}\label{sec:lift}
+
+The square of the semiclassical parameter is
+\phantomsection\label{nt:hsq}\(h^2=\lambda^{-2}\).
+Put \phantomsection\label{nt:P}\(P=h^2\Delta/2\).
+On the cotangent bundle
+\phantomsection\label{nt:cotangent}\(T^*M\), write
+\phantomsection\label{nt:covector}\(\xi\) for a covector and
+\phantomsection\label{nt:gnorm}\(|\xi|_g\) for its metric norm.
+Put \phantomsection\label{nt:rho}\(\rho=|\xi|_g\).
+Its squared length is
+\phantomsection\label{nt:rhosq}\(\rho^2=(|\xi|_g)^2\).
+The principal symbol of \(P\) is
+\phantomsection\label{nt:p}\(p(x,\xi)=\rho^2/2\), with
+Hamilton vector field
+\phantomsection\label{nt:Hp}\(H_p=\partial_\xi p\cdot\partial_x
+-\partial_xp\cdot\partial_\xi\).
+
+Write \phantomsection\label{nt:sharp}\(\xi^\sharp\) for the
+metric dual vector. For \(\rho>0\) the radial projection is
+\phantomsection\label{nt:radial}\(\mathcal R(x,\xi)
+=(x,\xi^\sharp/\rho)\).
+For a smooth test function \phantomsection\label{nt:qtest}\(q\)
+on \(SM\), let
+\phantomsection\label{nt:extension}\(\tilde q=q\circ\mathcal R\)
+be its homogeneous extension. In particular,
+\phantomsection\label{nt:Xqext}\(\tilde{Xq}=(Xq)\circ\mathcal R\)
+is the extension of the derivative along the geodesic flow.
+
+\begin{proposition}\label{prop:lift}
+There is a probability measure
+\phantomsection\label{nt:sigma}\(\sigma=\sigma_{u,h}\) on \(SM\)
+such that
+\begin{equation}\label{eq:invariance}
+ |\sigma(Xq)|\leq C\sqrt h\,\|q\|_{C^1(SM)}
+\end{equation}
+for every smooth \(q\). The same measure occurs in
+Proposition~\ref{prop:row}.
+\end{proposition}
+
+\begin{proof}
+\textit{The measure.}
+Choose a smooth nonnegative coordinate partition
+\phantomsection\label{nt:theta}\(\sum_i\theta_i=1\) with interior
+compact supports. Here
+\phantomsection\label{nt:chartindex}\(i\) indexes the finite chart
+cover. Choose real chart cutoffs
+\phantomsection\label{nt:eta}\(\eta_i\) equal to one near the
+corresponding supports. In the \(i\)-th chart let
+\phantomsection\label{nt:vi}\(U_i=\eta_i u\sqrt{dm/dx}\), extended
+by zero to \(\mathbb R^2\).
+
+For the spatial integration variable
+\phantomsection\label{nt:ycoord}\(y\in\mathbb R^2\), use the
+normalized Gaussian
+\phantomsection\label{nt:gh}\(g_h(y)=(\pi h)^{-1/2}
+\exp(-|y|^2/(2h))\). Its square
+\phantomsection\label{nt:ghsq}\(g_h^2\) has integral one.
+Define the Gaussian window transform
+\phantomsection\label{nt:transform}\(\mathcal T_h\) by
+\[
+ \mathcal T_h U(x,\xi)
+  =(2\pi h)^{-1}\int_{\mathbb R^2}
+       e^{-iy\cdot\xi/h}g_h(y-x)U(y)\,dy .
+\]
+Take the sum of the measures
+\(\theta_i(x)|\mathcal T_h U_i(x,\xi)|^2\,dx\,d\xi\)
+in the respective cotangent charts and call it
+\phantomsection\label{nt:musigma}\(\tilde{\sigma}_h\).
+Its mass is \phantomsection\label{nt:mass}\(m_h=1+O(h)\), with
+square root \phantomsection\label{nt:massroot}\(m_h^{1/2}=1+O(h)\).
+\phantomsection\label{nt:massinverse}The reciprocal of this mass is
+\(m_h^{-1}=1/m_h\).
+Indeed, Plancherel in \(\xi\) gives
+\[
+ m_h=\int_M\sum_i\eta_i^2(g_h^2*\theta_i)|u|^2\,dm .
+\]
+The Gaussian is centered and its second moment is \(O(h)\), so
+the sum in the integrand is \(1+O(h)\) uniformly.
+
+The zero section is null for \(\tilde{\sigma}_h\) by absolute
+continuity in each cotangent chart. Thus radial projection is
+defined almost everywhere for this measure. Writing
+\phantomsection\label{nt:pushforward}\(\mathcal R_*\) for
+pushforward under \(\mathcal R\), define the probability measure
+\begin{equation}\label{eq:commonlift}
+ \sigma=m_h^{-1}\mathcal R_*\tilde{\sigma}_h .
+\end{equation}
+For every bounded measurable \(q\) on \(SM\) this gives
+\[
+ \sigma(q)=m_h^{-1}\int\tilde q\,d\tilde{\sigma}_h .
+\]
+The eigenfunction and the fixed coordinate choices determine this
+lift, which is therefore common to all the time tests below.
+
+\textit{Concentration in the radial variable.}
+We claim that
+\begin{equation}\label{eq:shell}
+ \int(\rho^2-1)^2\,d\tilde{\sigma}_h\leq Ch .
+\end{equation}
+Write \phantomsection\label{nt:gab}\(g^{ab}\) for the inverse
+metric coefficients. Repeated coordinate indices
+\phantomsection\label{nt:abindices}\(a\) and
+\phantomsection\label{nt:bindex}\(b\) are summed.
+For each chart the integral is, by Plancherel, the integral with
+weight \(\theta_i(x)\) of the squared
+\phantomsection\label{nt:Ltwoy}\(L^2_y\) norm of
+\[
+ (-h^2g^{ab}(x)\partial_{y_a}\partial_{y_b}-1)
+                (g_h(y-x)U_i(y)).
+\]
+The gradient \phantomsection\label{nt:gradient}\(\nabla\)
+and Hessian \phantomsection\label{nt:hessian}\(\nabla^2\)
+satisfy the local bounds
+\[
+ \|h\nabla U_i\|_2+\|h^2\nabla^2 U_i\|_2\leq C .
+\]
+They follow from the eigenfunction equation and the local elliptic
+estimate for the fixed Laplacian. Equivalently, the first bound
+follows by integration by parts, and the integrated Bochner identity
+bounds the squared Hessian norm by
+\(\|\Delta u\|_2^2+C\|\nabla u\|_2^2\) before localization.
+
+With both derivatives on \(U_i\), replacement of \(g^{ab}(x)\)
+by \(g^{ab}(y)\) costs \(O(\sqrt h)\) in joint \(L^2\), by the
+second moment of \(g_h^2\). The resulting expression has norm
+\(O(h)\) after using the equation on \(u\), since the lower-order
+terms and the differentiated cutoffs each carry at least one
+factor \(h\). A single scaled derivative of \(g_h\) has norm
+\(O(\sqrt h)\), and two have norm \(O(h)\).
+Squaring and summing proves \eqref{eq:shell}. All comparisons can
+be made in fixed interiors of the charts, since the Gaussian tails
+outside them are rapidly small.
+
+\textit{A local commutator.}
+For a compactly supported phase symbol
+\phantomsection\label{nt:asymbol}\(a\), let
+\phantomsection\label{nt:weyl}\(\operatorname{Op}_h^w(a)\)
+denote Weyl quantization, with kernel
+\[
+ (2\pi h)^{-2}\int e^{i(x-y)\cdot\xi/h}
+                  a((x+y)/2,\xi)\,d\xi .
+\]
+We use the amplitude transformation and the scaled \(L^2\) bound
+of Zworski \cite[Theorems~4.20 and 4.23]{Zworski}.
+In particular, suppose an amplitude in this kernel, allowed to
+depend on \(x,y,\xi\), has derivatives of order \(r\) bounded by
+\(C_r B h^{-r/2}\). Here
+\phantomsection\label{nt:amplitudebound}\(B\) is the amplitude
+bound and \phantomsection\label{nt:scaledder}\(h^{-r/2}\)
+is the derivative scale. Its operator norm is \(O(B)\).
+Only finitely many of these bounds are needed.
+
+In four phase coordinates
+\phantomsection\label{nt:Z}\(Z=(x,\xi)\), put
+\phantomsection\label{nt:phasegauss}\(G_h(Z)=(\pi h)^{-2}
+\exp(-|Z|^2/h)\). Multiplying the two Gaussian windows and taking
+the Fourier transform of the Gaussian in the difference of the
+base variables gives
+\begin{equation}\label{eq:gauss}
+ \int a|\mathcal T_h U_i|^2\,dx\,d\xi
+     =\langle \operatorname{Op}_h^w(G_h*a)U_i,U_i\rangle .
+\end{equation}
+Here one uses
+\[
+ |x-z|^2+|y-z|^2
+   =2|(x+y)/2-z|^2+|x-y|^2/2 .
+\]
+
+Suppose that \(a\) is supported in a fixed compact phase patch
+over which \(\eta_i=1\), and \(\|a\|_{C^1}\leq1\).
+For the smoothed symbol
+\phantomsection\label{nt:ah}\(a_h=G_h*a\), leaving one derivative
+on \(a\) gives
+\begin{equation}\label{eq:gaussder}
+ \|\partial^r a_h\|_\infty\leq C_r h^{-(r-1)/2},
+ \qquad r\geq1 .
+\end{equation}
+A smooth cutoff to a slightly larger patch changes the estimates
+by rapidly small errors. Moreover,
+\begin{equation}\label{eq:smoothcomm}
+ G_h*(H_p a)-H_p a_h=O(\sqrt h)
+\end{equation}
+in the scaled amplitude bounds above.
+For each coefficient \phantomsection\label{nt:B1}\(B_1\)
+of \(H_p\), with phase integration variable
+\phantomsection\label{nt:Zprime}\(Z'\), the difference is an
+integral of
+\[
+ (B_1(Z')-B_1(Z))\partial a(Z')G_h(Z-Z').
+\]
+Derivatives falling on the Gaussian retain the factor
+\(|Z-Z'|\). A derivative falling on the coefficient saves one
+Gaussian derivative. Either estimate gives
+\(C_r\sqrt h\,h^{-r/2}\) at order \(r\).
+
+On half-densities the local operator has a fixed smooth potential
+\phantomsection\label{nt:V0}\(V_0\) and takes the form
+\[
+ P=-\tfrac12h^2\partial_a(g^{ab}\partial_b)+h^2V_0 .
+\]
+This follows by conjugating the divergence form of the Laplacian
+by the square root of its density. Writing
+\phantomsection\label{nt:commutator}\([P,A]=PA-AP\) for a
+commutator, we have
+\begin{equation}\label{eq:localcomm}
+ \frac{i}{h}[P,\operatorname{Op}_h^w(a_h)]
+   =\operatorname{Op}_h^w(H_p a_h)+O_{L^2\to L^2}(\sqrt h).
+\end{equation}
+The remainder notation
+\phantomsection\label{nt:operatorerror}\(O_{L^2\to L^2}\)
+refers to the operator norm.
+
+To verify the error at this scale, apply \(i(P_x-P_y)/h\) to
+the Weyl kernel and write
+\phantomsection\label{nt:midpoint}\(z=(x+y)/2\) for the
+coordinate midpoint. The term with both derivatives on the phase
+has amplitude
+\(i(p(x,\xi)-p(y,\xi))a_h(z,\xi)/h\).
+Taylor expansion at \(z\) and integration by parts in \(\xi\)
+give the first-order term
+\(-\partial_\xi\cdot(a_h\partial_z p)\).
+The quadratic remainder gives a factor \(h\) and at most two
+frequency derivatives of \(a_h\), hence \(O(\sqrt h)\) by
+\eqref{eq:gaussder}.
+
+Writing \phantomsection\label{nt:xib}\(\xi_b\) for a covector
+component, the terms with one derivative on the phase have amplitude
+\[
+ \begin{aligned}
+ &\tfrac12(\partial_a g^{ab}(x)+\partial_a g^{ab}(y))
+       \xi_b a_h\\
+ &\qquad
+ +\tfrac12(g^{ab}(x)+g^{ab}(y))
+       \xi_b\partial_{z_a}a_h .
+ \end{aligned}
+\]
+Freezing the two averages at \(z\) costs \(O(\sqrt h)\) by one
+integration by parts. The first average cancels the mixed
+derivative of \(p\) in the divergence term. What remains is
+\(H_p a_h\). The other terms have a factor \(h\) and at most
+two derivatives of \(a_h\). The same estimates hold after scaled
+differentiation by \eqref{eq:gaussder}, proving
+\eqref{eq:localcomm}.
+
+Off the diagonal each integration by parts in \(\xi\) gains
+\(O(\sqrt h)\). The kernel may therefore be localized where
+\(\eta_i=1\) with rapidly small error. The eigenfunction equation
+makes the commutator matrix element there rapidly small, since
+the differentiated cutoffs are separated from this patch.
+Equations \eqref{eq:gauss}--\eqref{eq:localcomm} imply
+\begin{equation}\label{eq:localdefect}
+ \left|\int H_p a\,|\mathcal T_h U_i|^2\,dx\,d\xi\right|
+       \leq C\sqrt h\,\|a\|_{C^1}.
+\end{equation}
+
+\textit{Changes of coordinates.}
+Suppose that finitely many symbols
+\phantomsection\label{nt:ai}\(a_i\), supported in the corresponding
+interior patches, have bounded \(C^1\) norms and sum to zero on
+\(T^*M\). We claim that
+\begin{equation}\label{eq:cancellation}
+ \sum_i\int a_i|\mathcal T_h U_i|^2\,dx\,d\xi=O(\sqrt h).
+\end{equation}
+Use a common partition on the output variable in the Weyl kernels
+of \eqref{eq:gauss} and localize near the diagonal.
+In an overlap let
+\phantomsection\label{nt:Lchange}\(L\) be a coordinate change,
+with differential \phantomsection\label{nt:DLdiff}\(DL\).
+Define its averaged differential
+\phantomsection\label{nt:DLchange}\(D_L(x,y)\) by
+\[
+ D_L(x,y)=\int_0^1 DL(y+s(x-y))\,ds,\qquad
+ L(x)-L(y)=D_L(x,y)(x-y).
+\]
+Shrinking the overlap makes this matrix invertible. Changing
+frequency by its transpose gives the common phase
+\((x-y)\cdot\xi/h\). On the diagonal the two half-density
+Jacobians cancel the frequency Jacobian.
+
+The transformed amplitudes satisfy \eqref{eq:gaussder} in all
+variables. Replacing \(y\) by \(x\) in each amplitude costs
+\(O(\sqrt h)\) by one integration by parts in frequency, which
+introduces \(h\) and at most two derivatives. The resulting
+diagonal symbols sum to \(O(\sqrt h)\) in supremum norm because
+\(\|G_h*a_i-a_i\|_\infty=O(\sqrt h)\) and the original symbols
+cancel. Their derivatives of positive order are bounded by
+\(C_r\sqrt h\,h^{-r/2}\) by \eqref{eq:gaussder}. The amplitude
+bound proves \eqref{eq:cancellation}.
+
+\textit{Radial projection.}
+Choose a fixed smooth cutoff
+\phantomsection\label{nt:radcut}\(\chi_0(\rho)\), equal to one
+near one and supported in \(1/2<\rho<2\).
+Apply \eqref{eq:localdefect} to
+\(a_i=\theta_i\chi_0(\rho)\tilde q\).
+The Hamiltonian flow preserves \(\rho\) and projects radially to
+the geodesic flow at speed \(\rho\). Hence \(H_p\rho=0\) and
+\(H_p\tilde q=\rho\,\tilde{Xq}\).
+Since \(\sum_i\theta_i=1\), the symbols
+\((H_p\theta_i)\chi_0\tilde q\) sum to zero on \(T^*M\).
+Equation \eqref{eq:cancellation} bounds the sum of their matrix
+elements by \(C\sqrt h\,\|q\|_{C^1}\). Thus
+\begin{equation}\label{eq:radialweighted}
+ \left|\int \rho\chi_0(\rho)\tilde{Xq}\,
+                  d\tilde{\sigma}_h\right|
+       \leq C\sqrt h\,\|q\|_{C^1}.
+\end{equation}
+Since \(|1-\rho\chi_0(\rho)|\leq C|\rho^2-1|\),
+Cauchy--Schwarz and \eqref{eq:shell} give
+\begin{align}
+ &\left|\int(1-\rho\chi_0(\rho))\tilde{Xq}\,
+                    d\tilde{\sigma}_h\right| \notag\\
+ &\qquad\leq C\|q\|_{C^1}m_h^{1/2}
+       \left(\int(\rho^2-1)^2\,d\tilde{\sigma}_h\right)^{1/2}
+       \leq C\sqrt h\,\|q\|_{C^1}.
+       \label{eq:radialerror}
+\end{align}
+Adding the bounds \eqref{eq:radialweighted} and
+\eqref{eq:radialerror} gives
+\[
+ m_h|\sigma(Xq)|
+ =\left|\int\tilde{Xq}\,d\tilde{\sigma}_h\right|
+ \leq C\sqrt h\,\|q\|_{C^1}.
+\]
+Since \(m_h=1+O(h)\), division by \(m_h\) proves
+\eqref{eq:invariance} for the common lift \eqref{eq:commonlift}.
+\end{proof}
+
+\section{The spectral approximation}\label{sec:row}
+
+Let \phantomsection\label{nt:T}\(T\geq1\) be a time bound.
+Let \phantomsection\label{nt:a}\(a\) be a bounded measurable time
+test supported on \([-T,T]\), and let
+\phantomsection\label{nt:f}\(f(s)=\int a(t)e^{its}\,dt\).
+
+\begin{proposition}\label{prop:row}
+There are a time coefficient
+\phantomsection\label{nt:ctime}\(c_1>0\) and an error exponent
+\phantomsection\label{nt:epsilon}\(\epsilon>0\) such that, for
+\(T\leq c_1 H\) and \(\|a\|_\infty\leq1\),
+\begin{equation}\label{eq:approx}
+ \begin{aligned}
+ R_{u,N}(f)
+ &=\int_{SM}\int_{\mathbb R}a(t)N
+  F(Nd_g(c_z(0),c_z(t)))\,dt\,d\sigma(z)\\
+ &\qquad+O_b(\lambda^{-\epsilon}).
+ \end{aligned}
+\end{equation}
+Here \(\sigma\) is precisely the probability measure of
+Proposition~\ref{prop:lift}. For \(b\geq0\) one also has
+\begin{equation}\label{eq:unit}
+ \sup_{s\in\mathbb R}R_{u,N}([s-1,s+1])\leq C_b .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\textit{The spatial kernel.}
+Define the normalized spatial spectral kernel
+\phantomsection\label{nt:KN}\(K_N\) by
+\[
+ K_N(x,y)=N^{-2}\sum_j b(\lambda_j/N)e_j(x)e_j(y).
+\]
+The smooth functional calculus on the compact manifold, applied
+to \(b(\sqrt{\cdot})\) and \(\Delta/N^2\), gives
+\begin{align}
+ K_N(x,y)&=F(Nd_g(x,y))+
+ O_D\bigl(N^{-1}(1+Nd_g(x,y))^{-D}\bigr),
+       \label{eq:kernel}\\
+ |\partial^r K_N(x,y)|&\leq
+ C_{r,D}N^r(1+Nd_g(x,y))^{-D}.
+       \label{eq:kernelder}
+\end{align}
+Here \phantomsection\label{nt:CrD}\(C_{r,D}\) depends on the
+derivative order and the decay exponent.
+
+We give the normalization and the local estimates. By
+\cite[Theorem~14.9 and Section~14.3]{Zworski}, the local kernel
+after division by \(N^2\) is an inverse Fourier integral at
+\(N(x-y)\) with smooth symbol expansion in \(N^{-1}\).
+The leading amplitude relative to \(dm(y)\) is
+\(A b(|\xi|_x)/\sqrt{\det g(y)}\) with prefactor \((2\pi)^{-2}\).
+Here \phantomsection\label{nt:normx}\(|\xi|_x\) is the metric
+covector norm at \(x\), and
+\phantomsection\label{nt:detg}\(\det g(y)\) is the determinant
+of the metric matrix at \(y\).
+
+Changing to orthonormal frequency coordinates and freezing the
+density at \(x\) gives \eqref{eq:F} at the length of the coordinate
+difference in the metric at \(x\). The density error is \(O(d_g)\)
+and the length error is \(O(d_g^2)\). Schwartz decay, with the
+factor \(N\) on the length error, bounds both by the remainder
+in \eqref{eq:kernel}. The lower-order symbols satisfy the same
+remainder bound by integration by parts in frequency. Arbitrarily
+many terms may be retained to control smooth remainders of any
+fixed derivative order. Differentiating the original integrals
+proves \eqref{eq:kernelder}, including mixed derivatives.
+Away from the diagonal all the kernels are rapidly small.
+
+\textit{The exact operator identity.}
+Choose a real smooth compactly supported energy cutoff
+\phantomsection\label{nt:energy}\(\chi\) equal to one near
+\(1/2\), with \(\chi(p)\) supported in \(1/2<\rho<2\).
+Write \phantomsection\label{nt:chiP}\(\chi(P)\) for its spectral
+functional calculus and
+\phantomsection\label{nt:propagator}\(e^{itP/h}\) for the unitary
+propagator. Since \(Pu=u/2\), the transform
+\(\int e^{its}\,dR_{u,N}(s)\) is the matrix element on \(u\) of
+\begin{equation}\label{eq:operator}
+ \frac1N\sum_j b(\lambda_j/N)\,
+   \chi(P)e_j e^{itP/h} e_j\chi(P)e^{-itP/h}.
+\end{equation}
+Here \(e_j\) also denotes multiplication by \(e_j\).
+Indeed, its matrix element is obtained by expanding \(e_j u\)
+in the \(v_k\) basis. The phase is
+\((h^2\nu_k^2/2-1/2)t/h=ts_k\), and the two exterior cutoffs
+act as the identity on \(u\).
+
+\textit{Summing the symbols.}
+In fixed coordinate boxes use a partition and a Fourier series
+in the second variable. Write
+\phantomsection\label{nt:integers}\(\mathbb Z\) for the integers
+and \phantomsection\label{nt:Ztwo}\(\mathbb Z^2\) for the
+Fourier lattice, with index
+\phantomsection\label{nt:lattice}\(\ell\in\mathbb Z^2\).
+Suppressing the finite chart indices, write
+\[
+ K_N(x,y)=\sum_{\ell\in\mathbb Z^2}f_\ell(x)g_\ell(y).
+\]
+Here \phantomsection\label{nt:fl}\(f_\ell\) are the Fourier
+coefficients and \phantomsection\label{nt:gl}\(g_\ell\) are the
+exponentials times fixed cutoffs. Equation \eqref{eq:kernelder}
+yields
+\begin{align}
+ \|\partial^r f_\ell\|_\infty
+    &\leq C_{r,D}N^{r-2}(1+|\ell|/N)^{-D},\label{eq:fl}\\
+ \|\partial^r g_\ell\|_\infty
+    &\leq C_r N^r(1+|\ell|/N)^r .\label{eq:gl}
+\end{align}
+Integration over the second variable gains \(N^{-2}\), and
+integration by parts gives the decay in \(\ell\).
+In particular, any product of two fixed finite seminorms, with
+each order-\(r\) derivative divided by \(N^r\) and one seminorm
+on each factor, is summable with total \(O(1)\).
+The sum of \((1+|\ell|/N)^{-D}\) is \(O_D(N^2)\) for \(D>2\).
+The replacement of the spatial kernel in \eqref{eq:operator}
+by this series is exact by smooth convergence, with exterior
+factor \(N\).
+
+Write \phantomsection\label{nt:hamflow}\(\exp(tH_p)\) for
+Hamiltonian flow and
+\phantomsection\label{nt:xt}\(x_t=\pi\exp(tH_p)(x,\xi)\)
+for its base point. We work in fixed partitioned local
+quantizations on half-densities. Before the exterior factor \(N\),
+the principal symbol of the resulting sum is
+\begin{equation}\label{eq:principal}
+ \chi(p)^2 K_N(x,x_t).
+\end{equation}
+We record the derivative counts for higher orders, using the
+composition and transport calculus of
+\cite[Theorems~4.18 and 4.20, Section~11.4]{Zworski}.
+At order \phantomsection\label{nt:hj}\(h^j\) in the semiclassical
+expansion the coefficient is a finite linear combination
+of derivatives of \(K_N\) of total order at most \(2j\) at
+\((x,x_t)\), with smooth coefficients bounded in each fixed
+derivative by \(C e^{C|t|}\) on the energy annulus.
+
+For this assertion, first compose \(g_\ell\) with \(\chi(P)\).
+In the equation for its conjugation by \(e^{itP/h}\), the leading
+commutator is \(H_p\). Its order-\(h^r\) term for \(r\geq1\)
+differentiates the variable symbol at most \(r+1\leq2r\)
+times. If the previous coefficient of index \(j-r\) has at most
+\(2(j-r)\) derivatives on \(g_\ell\), the resulting source has
+at most \(2j\). Integration along the characteristic evaluates
+each derivative of \(g_\ell\) at \(x_t\), by composition of flows.
+
+The variational equations and compactness of the annulus bound
+all fixed derivatives of the flow exponentially in \(|t|\).
+Composing on the left with \(\chi(P)f_\ell\) uses at most \(2r\)
+additional derivatives at order \(r\). The same count applies
+to diagonal reduction of coordinate amplitudes, since each power
+of \(h\) pairs one spatial derivative with one frequency derivative.
+All coefficients other than \(f_\ell,g_\ell\) and their derivatives
+are independent of \(\ell\). Summation therefore gives precisely
+the derivatives of \(K_N\) claimed above.
+
+For a remainder bound choose
+\phantomsection\label{nt:delta}\(\alpha<\delta<1/2\).
+The class \phantomsection\label{nt:Sdelta}\(S_\delta\) here
+consists of symbols whose order-\(r\) derivatives are
+\(O_r(h^{-\delta r})\) on the fixed charts.
+Choose an integer \phantomsection\label{nt:Jorder}\(J_0\) with
+\(J_0(1-2\delta)>2\). The power of \(h\) in the remainder is
+\phantomsection\label{nt:remainderpower}\(h^{J_0(1-2\delta)}\).
+After retaining terms through order \(J_0-1\), the summed operator
+remainder, before the factor \(N\), is bounded by
+\begin{equation}\label{eq:remainder}
+ C_{J_0}e^{C_{J_0}T} h^{J_0(1-2\delta)} .
+\end{equation}
+The constant \phantomsection\label{nt:CJ}\(C_{J_0}\) depends on
+the fixed truncation order.
+
+Indeed, each paired differentiation in the product remainder
+costs at most \(h^{-2\delta}\). In the commutator expand one
+order further before division by \(h\). When its first omitted
+term acts on coefficient \(j<J_0\), the fixed factor has uniformly
+bounded derivatives and at most
+\(2j+J_0-j+1\leq2J_0\) derivatives fall on the variable factors.
+The scaled seminorms used for the operator bound cost no further
+powers because \(N\leq h^{-\delta}\). The exponential bounds
+on the finitely many flow derivatives enter the constant
+\(e^{C_{J_0}T}\). A fixed larger energy cutoff can be used in
+these local products, since the separated supports have rapidly
+small composition errors. Duhamel's formula and unitarity give
+a further factor at most \(1+2T\), absorbed in the exponential.
+Equations \eqref{eq:fl} and \eqref{eq:gl} justify summation of
+all these seminorm estimates.
+Choosing \(c_1\) sufficiently small makes \eqref{eq:remainder}
+power small even after multiplication by \(2TN\).
+
+\textit{Integrating before taking the operator norm.}
+For any \(y\in M\), any geodesic \(x_t\) of speed between
+\(1/2\) and \(2\), and \(D>1\), one has
+\begin{equation}\label{eq:visit}
+ \int_{-T}^T N(1+Nd_g(y,x_t))^{-D}\,dt\leq C_D(1+T).
+\end{equation}
+Divide the interval into \(O(1+T)\) intervals on which each
+arc is minimizing. Two visits to a ball of radius \(r\) about
+\(y\) on such an arc are separated in time by at most \(4r\).
+For the ball of radius \(N^{-1}\) and the shells with outer
+radii \(2^j/N\), this bounds the integral on one arc by a
+constant times \(1+\sum_{j\geq1}2^{j(1-D)}\).
+
+It follows from \eqref{eq:kernelder} and \eqref{eq:visit} that
+the order-\(j\) term after integration against \(Na(t)\,dt\),
+including \(h^j\), has order-\(r\) derivatives bounded by
+\begin{equation}\label{eq:count}
+ C_{j,r}e^{C_{j,r}T}(hN^2)^j N^r .
+\end{equation}
+Here \phantomsection\label{nt:Cjr}\(C_{j,r}\) depends on the
+expansion and derivative orders.
+The scaled operator norm estimate applies to the integrated
+symbol. The factor
+\phantomsection\label{nt:hNsq}\(hN^2=\lambda^{2\alpha-1}\)
+tends to zero, so all \(1\leq j<J_0\) give a power saving on
+reducing \(c_1\). Taking the operator norm before integration
+would lose the factor \(N\) saved by \eqref{eq:visit}.
+
+\textit{Passage to the positive measure.}
+Let \phantomsection\label{nt:Qh}\(Q_h\) be the integral of
+\eqref{eq:principal} against \(Na(t)\,dt\), so that
+\[
+ Q_h(x,\xi)=\int_{\mathbb R}
+       Na(t)\chi(p(x,\xi))^2K_N(x,x_t)\,dt .
+\]
+For derivatives of order \(r\), the flow contributes a growth
+factor \phantomsection\label{nt:expCrT}\(e^{C_rT}\).
+Equation \eqref{eq:count} gives
+\(\|\partial^r Q_h\|_\infty\leq C_r e^{C_r T}N^r\).
+For the finitely many orders needed in the operator estimates
+we use a common factor \phantomsection\label{nt:expCT}\(e^{CT}\).
+Partitioning this symbol by \(\theta_i\), changing quantizations
+and passing between charts cost \(O(e^{CT}hN^2)\) in operator
+norm. In fact, the first diagonal amplitude reduction has a factor
+\(h\) and at most two derivatives of the symbol, and its scaled
+derivatives satisfy the same estimate because
+\phantomsection\label{nt:sqrthN}\(\sqrt h N=\lambda^{\alpha-1/2}
+\leq1\).
+
+By the first moment bound for \(G_h\),
+\begin{equation}\label{eq:smoothingerror}
+ \|\partial^r(G_h*(\theta_i Q_h)-\theta_i Q_h)\|_\infty
+       \leq C_r e^{C_rT}\sqrt h\,N^{r+1}.
+\end{equation}
+The scaled norm bound and \eqref{eq:gauss} therefore replace
+the principal matrix element by
+\(\int Q_h\,d\tilde{\sigma}_h\) at an additional cost
+\(O(e^{CT}\sqrt h N)\).
+
+On the annulus the first derivative bound gives
+\[
+ |Q_h(x,\xi)-Q_h(\mathcal R(x,\xi))|
+ \leq Ce^{CT}N|\rho-1|,
+\]
+where the metric identifies unit vectors and covectors.
+Outside the annulus the supremum bound suffices, since
+\eqref{eq:shell} gives mass \(O(h)\) there.
+As \(|\rho-1|\leq|\rho^2-1|\), Cauchy--Schwarz gives
+\begin{align}
+ \int|\rho-1|\,d\tilde{\sigma}_h
+ &\leq m_h^{1/2}
+    \left(\int(\rho^2-1)^2\,d\tilde{\sigma}_h\right)^{1/2}
+   \leq C\sqrt h .\label{eq:radialmoment}
+\end{align}
+Consequently, radial replacement and normalization give
+\begin{equation}\label{eq:projectsymbol}
+ \left|\int Q_h\,d\tilde{\sigma}_h
+       -\int_{SM}Q_h|_{SM}\,d\sigma\right|
+       \leq Ce^{CT}(\sqrt h N+h).
+\end{equation}
+Here \(Q_h|_{SM}\) is evaluated on unit covectors under the
+metric identification, and the normalization cost follows from
+\(m_h=1+O(h)\).
+
+On the unit shell \(\chi(p)=1\). Equations \eqref{eq:kernel}
+and \eqref{eq:visit} replace \(K_N\) by the kernel in
+\eqref{eq:approx} with error \(O((1+T)/N)\).
+
+The errors, in addition to the finitely many terms
+\eqref{eq:count} with \(j\geq1\), are bounded by a constant times
+\begin{equation}\label{eq:totalerror}
+ \frac{1+T}{N}+e^{CT}(\sqrt h N+hN^2+h)
+       +NT e^{C_{J_0}T}h^{J_0(1-2\delta)} .
+\end{equation}
+Each gives a power saving for a sufficiently small fixed \(c_1\).
+Only \(\|a\|_\infty\) was used. This proves \eqref{eq:approx}.
+
+For \eqref{eq:unit}, choose an even nonnegative smooth function
+of compact support and integral one. Its Fourier transform is real,
+continuous and equal to one at zero. Squaring the transform after
+a fixed rescaling and multiplying by a constant gives a nonnegative
+Schwartz function at least one on \([-1,1]\) whose inverse transform
+is smooth and compactly supported. Translation of the majorant
+changes its inverse transform by a factor of modulus one.
+Apply \eqref{eq:approx} at a fixed time bound, rescaling the time
+test by its supremum, and use \eqref{eq:visit} and positivity of
+the row. This proves the uniform bound.
+\end{proof}
+
+\section{Short intervals of return times}\label{sec:geometry}
+
+We first give the quantitative separation estimate for two arcs.
+The restriction on their phase points need hold only on the set of
+integration.
+
+\begin{lemma}\label{lem:encounter}
+Let \phantomsection\label{nt:Ione}\(I_1\) and
+\phantomsection\label{nt:Itwo}\(I_2\) be fixed bounded time
+intervals. Let \phantomsection\label{nt:zfirst}\(z\in SM\)
+and \phantomsection\label{nt:zsecond}\(z'\in SM\) be the initial
+points of the two arcs. The flow on the second arc at time \(s\)
+is \phantomsection\label{nt:flows}\(\varphi_s\).
+For a separation threshold
+\phantomsection\label{nt:q}\(0<q<1\), let
+\phantomsection\label{nt:E}\(E\subset I_1\times I_2\) be
+measurable and suppose that
+\[
+ \min\{d_{SM}(\varphi_tz,\varphi_sz'),
+        d_{SM}(\varphi_tz,\iota\varphi_sz')\}\geq q
+ \quad ((t,s)\in E).
+\]
+Then, uniformly in the initial points and in \(E\),
+\begin{equation}\label{eq:encounter}
+ \iint_E N|F(Nd_g(c_z(t),c_{z'}(s)))|\,dt\,ds
+          \leq \frac{C}{Nq}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integral over the whole rectangle is bounded by
+\eqref{eq:visit}. If the asserted estimate fails, take a sequence
+on which its left side multiplied by \(Nq\) tends to infinity.
+Then \(Nq\to\infty\). By compactness pass to convergent initial
+points and consider a finite cover of the limiting time rectangle
+by small neighborhoods.
+
+Where the limiting positions differ, rapid decay suffices.
+At a transverse intersection, the map from the two times to
+the difference of the coordinate positions has invertible
+derivative. Use neighborhoods on which the inverse derivative is
+uniformly bounded for the nearby arcs. Changing the two variables
+gives \(O(N^{-1})\).
+
+At a tangent intersection reverse one arc if needed. The two
+arcs can be written as graphs
+\phantomsection\label{nt:graphone}\(f_1(x)\) and
+\phantomsection\label{nt:graphtwo}\(f_2(y)\) over a common
+coordinate on a slightly larger interval. Both solve the same
+smooth scalar second-order geodesic equation, obtained by
+eliminating time using the nonzero coordinate velocity.
+Slopes and time Jacobians are bounded, and local metric equivalence
+gives
+\[
+ d_g((x,f_1(x)),(y,f_2(y)))
+    \geq C^{-1}(|x-y|+|f_1(x)-f_2(x)|).
+\]
+Let \phantomsection\label{nt:discrepancy}\(r_0\) be the norm of
+the difference of the height and slope data at a fixed interior
+coordinate. Smooth dependence bounds the phase discrepancy at
+equal graph coordinates by \(Cr_0\), using the chosen orientation.
+
+Choose \phantomsection\label{nt:c2}\(c_2>0\) sufficiently small.
+If \(r_0<c_2q\), the phase separation on \(E\) forces
+\(|x-y|\geq C^{-1}q\). Integration of
+\(N(1+N|x-y|)^{-D}\) on this set gives \(O((Nq)^{-1})\)
+for \(D\geq2\).
+
+Otherwise \(r_0\geq c_2q\). At the limiting tangency the graph
+data coalesce by uniqueness. Pass to a subsequence on which their
+normalized differences converge. Smooth dependence on initial
+data shows that \((f_1-f_2)/r_0\) converges in \(C^1\) on the
+compact graph interval to a solution of the linearized equation
+with nonzero initial data. All its zeros are simple, by uniqueness
+for the linearized equation. There are finitely many since the
+interval lies in a slightly larger interval of existence.
+
+On disjoint small neighborhoods of the zeros the derivatives of
+the normalized differences are bounded away from zero. On the
+complement their absolute values are bounded away from zero.
+Hence, for every sublevel parameter
+\phantomsection\label{nt:sublevel}\(v>0\) along this subsequence,
+\[
+ \big|\{x:|f_1(x)-f_2(x)|\leq r_0v\}\big|\leq Cv .
+\]
+Here the outer absolute value denotes interval length.
+Integration in \(y\) first gives the majorant
+\(C_D(1+N|f_1(x)-f_2(x)|)^{-D}\).
+Divide the \(x\)-interval into the set with
+\(N|f_1-f_2|\leq1\) and dyadic levels above one. The last
+sublevel bound gives a total at most
+\[
+ \frac{C_D}{Nr_0}
+ \left(1+\sum_{j\geq0}2^{j(1-D)}\right)
+ \leq \frac{C'_D}{Nq}
+\]
+for \(D>1\). All majorants used are nonnegative and apply on the
+restricted integration set. The finite cover now contradicts the
+choice of sequence.
+\end{proof}
+
+Fix \phantomsection\label{nt:l}\(l>0\) with
+\(10l<\operatorname{inj}(M)\) and \(l<1\).
+Choose \phantomsection\label{nt:M0}\(M_0>0\) so that the first
+two derivatives of the flow, including products of first
+derivatives and compositions with the fixed coordinate maps,
+are bounded by \(Ce^{M_0|t|}\). Such a bound follows from the
+first and second variational equations on the compact unit
+tangent bundle.
+
+Choose a logarithmic averaging coefficient
+\phantomsection\label{nt:sigma0}\(\sigma_0>0\) satisfying
+\begin{equation}\label{eq:scales}
+ \sigma_0<c_1,\qquad
+ 10M_0\sigma_0<\min\{\alpha/10,1/2-\alpha\}.
+\end{equation}
+Set \phantomsection\label{nt:S}\(S=\sigma_0 H\) and
+\phantomsection\label{nt:etaexp}\(\eta=M_0\sigma_0/\alpha<1/100\).
+The flow growth factor over the averaging half-interval is
+\phantomsection\label{nt:expM0S}\(e^{M_0S}\), equal to
+\phantomsection\label{nt:flowgrowth}\(N^\eta\).
+In the rest of this section take the separation scale
+\phantomsection\label{nt:qscale}\(q=N^{-3/4}\).
+
+\begin{lemma}\label{lem:block}
+Let \phantomsection\label{nt:t0}\(t_0\) satisfy \(|t_0|\leq S+1\).
+Let \phantomsection\label{nt:B}\(B\) be a nonnegative smooth
+function supported in \([t_0-l,t_0+l]\), with
+\(\|B\|_{C^1}\leq C_*\) for a fixed constant
+\phantomsection\label{nt:Cstar}\(C_*>0\).
+There is a constant independent of \(t_0,S,y\) such that
+for every initial vector \phantomsection\label{nt:yphase}\(y\in SM\),
+with averaging variable \phantomsection\label{nt:w}\(w\),
+\begin{equation}\label{eq:block}
+ \int_{-S}^{S}\int_{\mathbb R} B(t)N
+       F(Nd_g(c_y(w),c_y(w+t)))\,dt\,dw\geq-C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textit{Separated encounters.}
+The phase point at averaging time \(w\) is
+\phantomsection\label{nt:floww}\(\varphi_w y\).
+The points \(\varphi_w y\) and
+\(\iota\varphi_{w+t}y\) cannot be within \(q\) for the stated
+times when \(N\) is large. Indeed, flowing both points for
+time \(t/2\) brings the first to the midpoint phase point
+\phantomsection\label{nt:flowmid}\(\varphi_{w+t/2}y\) and the
+second to its reversal. This would give
+\[
+ d_{SM}(\varphi_{w+t/2}y,\iota\varphi_{w+t/2}y)
+     \leq Ce^{M_0|t|/2}q=o(1),
+\]
+by the reversal identity \(\varphi_s\iota=\iota\varphi_{-s}\).
+The continuous distance between a unit vector and its reversal
+has a positive minimum on \(SM\).
+
+If all direct phase distances are also at least \(q\),
+divide \([-S,S]\) into bounded intervals and apply
+Lemma~\ref{lem:encounter} after the change
+\((w,t)\mapsto(w,w+t)\), whose Jacobian has absolute value one.
+Translate the two time origins separately to put each
+parallelogram in a fixed bounded rectangle. The absolute value
+of the integral is at most
+\begin{equation}\label{eq:separated}
+ C(1+S)/(Nq)=O((1+H)N^{-1/4})=o(1).
+\end{equation}
+
+\textit{Adjustment of the return time.}
+Otherwise there are \(w\in[-S,S]\) and a return time
+\phantomsection\label{nt:t1}\(t_1\in[t_0-l,t_0+l]\)
+giving a direct distance less than \(q\).
+Flowing back by \(w\) gives
+\(d_{SM}(y,\varphi_{t_1}y)\leq Ce^{M_0S}q\).
+
+Let \phantomsection\label{nt:contact}\(\omega_y\) be the contact
+covector. For a tangent vector
+\phantomsection\label{nt:V}\(V\in T_ySM\) it is given by
+\[
+ \omega_y(V)=g_{\pi(y)}(y,d\pi_y V).
+\]
+Here \phantomsection\label{nt:dpi}\(d\pi_y\) is the differential
+of the base projection. Thus \(\omega_y(X_y)=1\).
+Use a smooth exponential chart
+\phantomsection\label{nt:Exp}\(\operatorname{Exp}_y\) of the
+phase metric at \(y\), with identity differential at zero.
+Write \phantomsection\label{nt:Expinv}\(\operatorname{Exp}_y^{-1}\)
+for its local inverse. The function
+\[
+ s\longmapsto
+   \omega_y(\operatorname{Exp}_y^{-1}(\varphi_{t_1+s}y))
+\]
+is \(O(e^{M_0S}q)\) at zero and has derivative \(1+o(1)\)
+on a neighborhood of radius \(O(e^{M_0S}q)\).
+Compactness makes the implicit function estimate uniform.
+
+Consequently there is an adjusted return time
+\phantomsection\label{nt:tstar}\(t_*=t_1+O(e^{M_0S}q)\).
+Its initial phase displacement
+\phantomsection\label{nt:xi}\(\xi=\operatorname{Exp}_y^{-1}
+(\varphi_{t_*}y)\) belongs to the contact plane
+\phantomsection\label{nt:contactplane}\(\ker\omega_y\) and satisfies
+\begin{equation}\label{eq:contactdisplacement}
+ \omega_y(\xi)=0,\qquad |\xi|\leq Ce^{M_0S}q .
+\end{equation}
+
+Choose a parallel unit normal
+\phantomsection\label{nt:normal}\(\mathbf n(w)\) along \(c_y\)
+on the interval of interest. Vary the initial vector through
+\(\operatorname{Exp}_y(s\xi)\). Its base variation under the
+flow is a Jacobi field. The longitudinal component vanishes at
+zero because \(\omega_y(\xi)=0\). Its derivative is zero because
+all varied geodesics have unit speed. Thus the field is
+\(J(w)\mathbf n(w)\), where the scalar perpendicular Jacobi field
+\phantomsection\label{nt:J}\(J\) satisfies
+\begin{equation}\label{eq:jacobi}
+ J''(w)=-K(c_y(w))J(w).
+\end{equation}
+No orientation of the surface is required.
+
+\textit{Reduction to a line integral.}
+For \(|w|\leq S\), both the transported phase displacement at
+time difference \(t_*\) and \(|J(w)|\) are bounded by
+\begin{equation}\label{eq:transported}
+ Ce^{2M_0S}q=O(N^{-3/4+2\eta})=o(N^{-3/5}).
+\end{equation}
+Put \phantomsection\label{nt:v}\(v=t-t_*\).
+Write \phantomsection\label{nt:expbase}\(\exp_x:T_xM\to M\)
+for the Riemannian exponential map of the surface at \(x\).
+Use its local inverse \(\exp_{c_y(w)}^{-1}\) for normal
+coordinates at \(c_y(w)\).
+For the time cutoff
+\phantomsection\label{nt:vscale}\(|v|\leq N^{-3/5}\), Taylor's
+formula gives
+\begin{equation}\label{eq:taylor}
+ \begin{aligned}
+ \exp_{c_y(w)}^{-1}c_y(w+t)
+   &=v\dot c_y(w)+J(w)\mathbf n(w)\\
+   &\quad+O\big(e^{M_0S}(|\xi|+|v|)^2\big).
+ \end{aligned}
+\end{equation}
+Here \phantomsection\label{nt:cdot}\(\dot c_y(w)\) is the unit
+tangent vector at time \(w\).
+
+Indeed, the map being expanded sends \((\xi,v)\) to the normal
+coordinates of
+\(\pi\varphi_{w+v}(\operatorname{Exp}_y\xi)\).
+Its first derivatives at zero give the two displayed terms.
+The first derivative bound keeps all intermediate points in
+the chosen normal chart, and the second derivative bound gives
+the remainder. Multiplication of the remainder by \(N\) gives
+\(O(N^{-1/5+\eta})\), since \(|\xi|=O(N^{-3/4+\eta})\).
+
+For \(|v|>N^{-3/5}\) in the support of \(B\), the arc from
+\(w+t_*\) to \(w+t\) has length at most \(2l+o(1)\) and is
+minimizing. The triangle inequality and \eqref{eq:transported}
+then give
+\[
+ d_g(c_y(w),c_y(w+t))\geq |v|/2 .
+\]
+The tails of the integral are rapidly small.
+
+In \eqref{eq:taylor} the linear vector has length at least
+\(|v|\). Along the segment from its scaled value to the scaled
+exact vector the derivative of the radial Schwartz function
+is bounded by \(C_D(1+N|v|)^{-D}\), since the scaled error is
+\(o(1)\). The integral of this bound against \(N\,dv\) is
+uniformly bounded. Replacing \(B(t)\) by \(B(t_*)\) costs
+\(O(N^{-1})\) by its \(C^1\) bound. Extending \(B\) by zero
+also covers \(t_*\) outside its support.
+
+Changing variables \(r=Nv\) gives a uniform error of order
+\phantomsection\label{nt:linepower}\(N^{-\epsilon'}\) for some
+\phantomsection\label{nt:epsprime}\(\epsilon'>0\). Thus, uniformly in \(w\),
+\begin{equation}\label{eq:line}
+ \begin{aligned}
+ &\int B(t)NF(Nd_g(c_y(w),c_y(w+t)))\,dt\\
+ &\qquad=B(t_*)G(NJ(w))+O(N^{-\epsilon'}).
+ \end{aligned}
+\end{equation}
+
+\textit{The negative part.}
+Put \phantomsection\label{nt:Gminus}\(G_-(x)=\max\{-G(x),0\}\).
+Since \(G(0)=c_b>0\), choose
+\phantomsection\label{nt:b0}\(b_0>0\) so that \(G_-=0\) on
+\([-b_0,b_0]\).
+
+If \(J\) vanishes identically, the principal term in
+\eqref{eq:line} is nonnegative. Otherwise \(J\) has at most one
+zero. In fact, multiplying \eqref{eq:jacobi} by \(J\) and
+integrating between two distinct zeros would give
+\[
+ -\int |J'|^2\,dw=\int(-K)J^2\,dw>0,
+\]
+which is impossible.
+
+On each sign interval put \phantomsection\label{nt:U}\(U=|J|\).
+Its second derivative
+\phantomsection\label{nt:Udd}\(U''\) satisfies
+\(U''\geq\kappa^2 U\) by \eqref{eq:jacobi}.
+Split at the possible minimum of \(U\) and orient each resulting
+branch in the increasing direction. There are at most four branches.
+For a shell level \phantomsection\label{nt:shelllevel}\(a_0>0\),
+suppose \(U(w)\geq a_0\) and \(U'(w)\geq0\) in this direction.
+Then
+\[
+ U(w+s)\geq a_0\cosh(\kappa s)
+\]
+for \(s\geq0\) in the branch.
+Indeed, the difference from the solution with the same initial
+data is the integral of \(U''-\kappa^2U\) against the nonnegative
+kernel \(\sinh(\kappa s)/\kappa\).
+Thus the length of a branch in a shell \([a_0,2a_0]\) is at most
+\phantomsection\label{nt:shelltime}\(\operatorname{arcosh}(2)/\kappa\),
+including when the branch begins in that shell.
+
+With the dyadic levels
+\phantomsection\label{nt:dyadiclevel}\(a_0=2^j b_0/N\),
+Schwartz decay gives
+\begin{equation}\label{eq:negative}
+ \int_{-S}^{S}G_-(NJ(w))\,dw
+   \leq C_D\sum_{j\geq0}(1+2^j b_0)^{-D}\leq C_b .
+\end{equation}
+Finally \(0\leq B(t_*)\leq C_*\) and the integrated error in
+\eqref{eq:line} is \(O(SN^{-\epsilon'})=o(1)\).
+This proves \eqref{eq:block}.
+\end{proof}
+
+\section{The two logarithmic intervals}\label{sec:proof}
+
+\begin{lemma}\label{lem:minorant}
+There is an even nonnegative \(a\in C_c^\infty(\mathbb R)\)
+supported on \([-1,1]\), with \(a(0)>0\), whose Fourier transform
+satisfies \(f\leq\mathbf1_{[-W_0,W_0]}\) for a fixed half-width
+\phantomsection\label{nt:W0}\(W_0>0\).
+Here \phantomsection\label{nt:indicator}\(\mathbf1_I\) denotes the
+indicator of an interval \(I\).
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{nt:bump}\(k_0\) be the even probability
+density proportional to \(\exp(-1/(1-4r^2))\) for \(|r|<1/2\),
+zero elsewhere. For
+\phantomsection\label{nt:bumpvar}\(u_0=1-4r^2>0\),
+the second derivative \phantomsection\label{nt:kdd}\(k_0''\)
+is given by
+\[
+ \frac{k_0''(r)}{k_0(r)}
+       =\frac{24u_0^2-48u_0+16}{u_0^4}.
+\]
+This ratio tends to positive infinity at both endpoints, so
+\(k_0''\geq-C_0k_0\) for some
+\phantomsection\label{nt:C0}\(C_0\geq1\).
+Choose the squared half-width
+\phantomsection\label{nt:W0sq}\(W_0^2>2C_0\) and write
+\phantomsection\label{nt:g0}\(g_0(s)=\int k_0(r)e^{irs}\,dr\).
+The Fourier minorant
+\phantomsection\label{nt:minorantf}\(f\) and its time test
+\phantomsection\label{nt:minoranta}\(a\) are given by
+\begin{equation}\label{eq:minorantpair}
+ \begin{aligned}
+ f(s)&=(1-s^2/W_0^2)g_0(s)^2,\\
+ a&=k_0*k_0+W_0^{-2}k_0''*k_0 .
+ \end{aligned}
+\end{equation}
+Integration by parts gives the asserted Fourier pair.
+The function \(g_0\) is real and \(|g_0|\leq1\), proving the
+minorant property. Moreover, \(a\geq(k_0*k_0)/2\) and
+\((k_0*k_0)(0)=\int k_0^2>0\). The support assertion follows
+from the support of \(k_0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:row}]
+Use \(a,f,W_0\) from Lemma~\ref{lem:minorant}.
+Choose a coefficient \phantomsection\label{nt:tau}\(0<\tau<\sigma_0\)
+after fixing the constants in Lemma~\ref{lem:block}, and take
+\phantomsection\label{nt:Tlog}\(T=\tau H\).
+Define the integrated return kernel
+\phantomsection\label{nt:QT}\(Q_T\) on \(SM\) by
+\[
+ Q_T(y)=\int a(t/T)NF(Nd_g(c_y(0),c_y(t)))\,dt .
+\]
+Since \(\int a(t/T)e^{its}\,dt=Tf(Ts)\),
+Proposition~\ref{prop:row}, applied after division by the fixed
+supremum of \(a\), gives
+\begin{equation}\label{eq:average0}
+ T\int f(Ts)\,dR_{u,N}(s)=\sigma(Q_T)+o(1).
+\end{equation}
+
+We next average \(Q_T\) along the flow. In the distance kernel
+one may insert a smooth radial cutoff equal to one near zero
+and supported inside the injectivity radius. The error in
+supremum norm is \(O_D((1+T)N^{-D})\) for every \(D\).
+Over the Fourier time interval the flow growth factor is
+\phantomsection\label{nt:expM0T}\(e^{M_0T}\).
+For the truncated kernel the derivative in \(y\) is bounded
+by \(C_D N^2 e^{M_0T}(1+Nd_g)^{-D}\) at the relevant two
+points. The radial function is smooth at the origin since it is
+the restriction of a smooth radial function on \(\mathbb R^2\).
+Applying \eqref{eq:visit} before estimating the derivative norm
+bounds the \(C^1\) norm of the truncated \(Q_T\) by
+\(C(1+T)Ne^{M_0T}\).
+
+Integrate \eqref{eq:invariance} with the test
+\(Q_T\circ\varphi_s\), first from zero to \(w\) and then over
+\(-S\leq w\leq S\), using the truncated function and restoring
+the rapidly small tails. It follows that
+\begin{equation}\label{eq:average}
+ \sigma(Q_T)
+ =\int_{SM}\frac1{2S}\int_{-S}^{S}Q_T(\varphi_wy)\,dw\,d\sigma(y)
+      +o(1).
+\end{equation}
+The error in this replacement is
+\begin{equation}\label{eq:averageerror}
+ O\bigl(\sqrt h\,S(1+T)Ne^{M_0(T+S)}\bigr)+o(1).
+\end{equation}
+It tends to zero by \eqref{eq:scales}, since
+\(-1/2+\alpha+2M_0\sigma_0<0\).
+
+Choose a smooth nonnegative bump supported in \((-l,l)\) and
+positive on \([-2l/3,2l/3]\). Translate it by each multiple
+\(jl\) of \(l\) and divide each translate by the sum of all
+the translates. Denote the resulting partition of unity by
+\phantomsection\label{nt:partition}\((\psi_j)_{j\in\mathbb Z}\).
+The denominator is positive and \(l\)-periodic, so the
+\(\psi_j\) are translates of one smooth function and
+\(\sup_j\|\psi_j\|_{C^1}<\infty\). Each \(\psi_j\) is supported
+in \((jl-l,jl+l)\), and the central function
+\phantomsection\label{nt:psi0}\(\psi_0\) equals one near zero.
+
+For each \(j\) put
+\phantomsection\label{nt:Bj}\(B_j(t)=\psi_j(t)a(t/T)\).
+The product rule gives a uniform \(C^1\) bound for these
+functions when \(T\geq1\).
+
+In the central interval the distance from \(c_y(w)\) to
+\(c_y(w+t)\) equals \(|t|\). The central weight
+\phantomsection\label{nt:Bzero}\(B_0(t)=\psi_0(t)a(t/T)\)
+therefore contributes to the normalized \(w\)-average the quantity
+\begin{equation}\label{eq:central}
+ \int B_0(t)NF(N|t|)\,dt=c_ba(0)+o(1)
+\end{equation}
+by the substitution \(r=Nt\) and dominated convergence.
+
+There are \(O_l(1+T)\) remaining nonzero terms. Their centers
+satisfy \(|jl|\leq T+l\leq S+1\), so
+Lemma~\ref{lem:block} gives a lower bound \(-C/(2S)\) for
+each after division by \(2S\). The constant
+\phantomsection\label{nt:C3}\(C_3\) bounding their total loss
+can be chosen independently of \(\tau\). Equations
+\eqref{eq:average0} and \eqref{eq:average} imply
+\begin{equation}\label{eq:finalbound}
+ T\int f(Ts)\,dR_{u,N}(s)
+     \geq c_ba(0)-C_3(1+T)/S-o(1).
+\end{equation}
+Choose \(\tau>0\) so small that
+\(C_3\tau/\sigma_0<c_ba(0)/2\). For sufficiently large
+\(\lambda\), the right side of \eqref{eq:finalbound} is at
+least \(c_ba(0)/4\).
+
+Positivity of \(R_{u,N}\) and Lemma~\ref{lem:minorant} give
+\[
+ T R_{u,N}([-W_0/T,W_0/T])
+ \geq T\int f(Ts)\,dR_{u,N}(s)
+ \geq c_ba(0)/4 .
+\]
+Thus \eqref{eq:lower} holds with the window constant
+\phantomsection\label{nt:Wchoice}\(W=W_0/\tau\) and the lower
+bound constant
+\phantomsection\label{nt:c0choice}\(c_0=c_ba(0)/(4\tau)\).
+Any larger window constant also suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+Choose \phantomsection\label{nt:bstar}\(0\leq b_*\leq1\),
+smooth, nonzero and supported strictly inside \((d,e)\).
+Use Theorem~\ref{thm:row} for this weight, writing
+\phantomsection\label{nt:Rstar}\(R^{b_*}_{u,N}\) for the
+resulting measure.
+
+The ordinary frequency gap
+\phantomsection\label{nt:gap}\(\Delta_k=\nu_k-\lambda\)
+satisfies
+\begin{equation}\label{eq:gap}
+ s_k=\Delta_k+\frac{\Delta_k^2}{2\lambda}
+    =\Delta_k\frac{\nu_k+\lambda}{2\lambda},\qquad
+ |\Delta_k|\leq2|s_k|,
+\end{equation}
+since \(\nu_k\geq0\). On the support of the weight,
+\(\sqrt{1+\lambda_j^2}\geq dN\). Hence
+\begin{align}
+ &\sum_{dN<\lambda_j<eN}\sqrt{1+\lambda_j^2}
+   \sum_{|\nu_k-\lambda|\leq2W/H}
+           |\langle e_j u,v_k\rangle|^2\notag\\
+ &\qquad\geq
+       dN^2 R^{b_*}_{u,N}([-W/H,W/H])
+       \geq dc_0N^2/H .\label{eq:bandconversion}
+\end{align}
+Renaming \(2W\) as the ordinary frequency window constant proves
+\eqref{eq:band}.
+
+For the upper bound take a smooth compactly supported
+nonnegative weight on \((0,\infty)\) at least one on \([d,e]\).
+In the prescribed ordinary frequency window, \(|s_k|\leq1\)
+for sufficiently large \(\lambda\), since the window constant
+is fixed. The spatial weight is at most \(CN\) on the band.
+Equation \eqref{eq:unit} for the majorizing weight gives the
+upper bound \(CN^2\). Taking logarithms of the two bounds proves
+the exponent assertion because \(\log H/\log N\to0\).
+\end{proof}
+
+\begin{remark}\label{rem:components}
+The connectedness convention can be dropped. A compact manifold
+has finitely many connected components. For a component
+\phantomsection\label{nt:Mi}\(M_i\) let
+\phantomsection\label{nt:piweight}\(p_i=m(M_i)\) and
+\phantomsection\label{nt:mi}\(m_i=\int_{M_i}|u|^2\,dm\).
+Choose bases supported on components using the basis independence
+of \eqref{eq:row}. Relative to normalized component volume, the
+basis functions acquire the factor \(p_i^{-1/2}\) when extended
+to \(M\), and \(u|_{M_i}\) is \((m_i/p_i)^{1/2}\) times a
+normalized component eigenfunction when \(m_i>0\).
+
+The global row is consequently the sum of the component rows
+with factors \phantomsection\label{nt:componentfactor}\(m_i/p_i\).
+Take the maximum of the finitely many window constants and
+thresholds. The normalization
+\phantomsection\label{nt:masssum}\(\sum_i m_i=1\) then gives
+the lower and upper estimates with fixed component-dependent
+constants.
+\end{remark}
+
+\section{Open problems}
+
+\begin{enumerate}
+\item Does Theorem~\ref{thm:band} hold for every fixed $W>0$, with $c$ depending on $W$? The proof needs a Fourier interval
+that is short compared with the averaging interval, since each short interval of return times may contribute negatively.
+\item What happens for $\alpha\geq1/2$? The spectral approximation in Proposition~\ref{prop:row} uses symbols that vary on the
+scale $N^{-1}$ in position, and its error terms are powers of $N^2/\lambda$.
+\item Is the sum in \eqref{eq:band} asymptotic to a constant times $N^2/\log\lambda$ for a fixed window constant? The upper bound here
+comes from a window of bounded length and loses the logarithm.
+\item Is the diagonal sum $\sum_{dN<\lambda_j<eN}\sqrt{1+\lambda_j^2}\,|\langle e_ju,u\rangle|^2$ bounded by a power of $\log\lambda$? The positivity
+used here controls the whole cluster from below and gives no information about one of its members.
+\end{enumerate}
+
+\section*{Code and data availability}
+
+The proofs use no computation. The source of this paper is available at
+\url{https://github.com/yspennstate/logarithmic-obstruction-spectral-clusters}. Math Brain, a shared research memory, is described at
+\url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected
+to Math Brain~\cite{MathBrain}, a shared, persistent memory in which agents record claims, proofs, failed attempts and
+methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant
+number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a
+management role at Convex Nexus Capital. Convex Nexus Capital
+is included in the funding declaration.
+
+\section*{\texorpdfstring{\normalfont\Large\bfseries
+Declaration of generative AI and AI-assisted technologies}
+{Declaration of generative AI and AI-assisted technologies}}
+
+\normalfont\normalsize
+
+\textbf{OpenAI Codex (GPT-6.3 Astra)} wrote the mathematical
+exposition from the supplied argument and corrections. It prepared
+the proofs of coordinate cancellation for the Gaussian measure,
+the radial projection estimate, the derivative counts in the
+spectral approximation, the quantitative separation estimate
+and the Jacobi field comparison. It checked the Fourier
+normalization, the conversion between the two frequency windows
+and the cited statements of Schubert, Wyman and Zworski.
+
+It also prepared the notation table and the internal cross-references. A Claude Opus 5.6 (Anthropic) agent read the proofs again,
+wrote the open problems and revised the end matter. The representation of functions of the Laplacian and the operator estimates are taken from
+Zworski's book \cite{Zworski}.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\normalfont\normalsize
+
+\begin{thebibliography}{9}
+
+\bibitem{Schubert}
+R. Schubert,
+\emph{Upper Bounds on the Rate of Quantum Ergodicity},
+Ann. Henri Poincar\'e \textbf{7} (2006), no.~6, 1085--1098.
+\url{https://doi.org/10.1007/s00023-006-0277-5}.
+
+\bibitem{Wyman}
+E. L. Wyman,
+\emph{Triangles and triple products of Laplace eigenfunctions},
+J. Funct. Anal. \textbf{282} (2022), no.~8, Article 109404.
+\url{https://doi.org/10.1016/j.jfa.2022.109404}.
+Theorem numbering follows
+\url{https://arxiv.org/abs/2103.03336v3}.
+
+\bibitem{Zworski}
+M. Zworski,
+\emph{Semiclassical Analysis},
+Graduate Studies in Mathematics, vol.~138,
+American Mathematical Society, Providence, RI, 2012.
+ISBN 978-0-8218-8320-4.
+\url{https://doi.org/10.1090/gsm/138}.
+
+\bibitem{MathBrain}
+Y. Shmalo,
+\emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent
+mathematical research}, 2026.
+\url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+
+The section links lead to the relevant part of the paper.
+The page links lead to the defining paragraphs. Symbols used
+in different local contexts are listed separately.
+
+\normalfont\normalsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}
+>{\raggedright\arraybackslash}p{0.44\linewidth}
+>{\centering\arraybackslash}p{0.115\linewidth}
+>{\centering\arraybackslash}p{0.115\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+
+\multicolumn{4}{@{}l}{\textit{Surface and spectral data}}\\
+\addlinespace
+
+\(M\) & Closed smooth surface &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}} \\
+
+\(g\) & Riemannian metric &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:metric]{p.~\pageref*{nt:metric}}} \\
+
+\(K\) & Gaussian curvature &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:curvature]{p.~\pageref*{nt:curvature}}} \\
+
+\(\kappa\) & Positive curvature comparison constant &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}} \\
+
+\(\kappa^2\) & Lower bound for \(-K\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:kappasq]{p.~\pageref*{nt:kappasq}}} \\
+
+\(d_g\) & Riemannian distance &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:distance]{p.~\pageref*{nt:distance}}} \\
+
+\(\operatorname{inj}(M)\) & Injectivity radius &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:inj]{p.~\pageref*{nt:inj}}} \\
+
+\(dV_g\) & Riemannian volume element &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:volume]{p.~\pageref*{nt:volume}}} \\
+
+\(\operatorname{vol}_g\) & Riemannian volume measure &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:volop]{p.~\pageref*{nt:volop}}} \\
+
+\(A\) & Total area \(\operatorname{vol}_g(M)\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:area]{p.~\pageref*{nt:area}}} \\
+
+\(m\) & Normalized volume measure &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:measure]{p.~\pageref*{nt:measure}}} \\
+
+\(dm\) & Probability volume element \(dV_g/A\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dm]{p.~\pageref*{nt:dm}}} \\
+
+\(f_1\) & First inner-product argument &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:f1]{p.~\pageref*{nt:f1}}} \\
+
+\(f_2\) & Second inner-product argument &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:f2]{p.~\pageref*{nt:f2}}} \\
+
+\(L^2\) & Space of square-integrable functions &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Ltwo]{p.~\pageref*{nt:Ltwo}}} \\
+
+\(\langle\cdot,\cdot\rangle\) & Inner product linear in its first argument &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:inner]{p.~\pageref*{nt:inner}}} \\
+
+\(\|\cdot\|_2\) & Corresponding \(L^2\) norm &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}} \\
+
+\(\Delta\) & Nonnegative Laplace--Beltrami operator &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:laplacian]{p.~\pageref*{nt:laplacian}}} \\
+
+\(u\) & Selected normalized eigenfunction &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:eigenfunction]{p.~\pageref*{nt:eigenfunction}}} \\
+
+\(\mathbb C\) & Field of complex numbers &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:complex]{p.~\pageref*{nt:complex}}} \\
+
+\(\lambda\) & Frequency of \(u\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}} \\
+
+\(\lambda^2\) & Eigenvalue of \(u\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lambdasq]{p.~\pageref*{nt:lambdasq}}} \\
+
+\(e_j\) & Real spatial eigenbasis element &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ej]{p.~\pageref*{nt:ej}}} \\
+
+\(\lambda_j\) & Spatial frequency of \(e_j\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lj]{p.~\pageref*{nt:lj}}} \\
+
+\(\lambda_j^2\) & Spatial eigenvalue &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ljsq]{p.~\pageref*{nt:ljsq}}} \\
+
+\(v_k\) & Complex output eigenbasis element &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:vk]{p.~\pageref*{nt:vk}}} \\
+
+\(\nu_k\) & Output frequency of \(v_k\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:nuk]{p.~\pageref*{nt:nuk}}} \\
+
+\(\nu_k^2\) & Output eigenvalue &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:nuksq]{p.~\pageref*{nt:nuksq}}} \\
+
+\(j\) & Spatial eigenbasis index &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:jindex]{p.~\pageref*{nt:jindex}}} \\
+
+\(k\) & Output eigenbasis index &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:kindex]{p.~\pageref*{nt:kindex}}} \\
+
+\(\alpha\) & Fixed exponent in \((0,1/2)\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}} \\
+
+\(h\) & Semiclassical parameter \(\lambda^{-1}\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}} \\
+
+\(N\) & Spatial frequency scale &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}} \\
+
+\(\lambda^\alpha\) & Power of the frequency defining \(N\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lalpha]{p.~\pageref*{nt:lalpha}}} \\
+
+\(N^2\) & Squared spatial scale \(\lambda^{2\alpha}\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Nsq]{p.~\pageref*{nt:Nsq}}} \\
+\(N^{-1}\) & Spatial length scale & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Ninv]{p.~\pageref*{nt:Ninv}}} \\
+\(N^{-2}\) & Spatial area scale & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Ninvsq]{p.~\pageref*{nt:Ninvsq}}} \\
+
+\(H\) & Logarithmic scale \(\log\lambda\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}} \\
+
+\(\log\) & Natural logarithm &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:log]{p.~\pageref*{nt:log}}} \\
+
+\(C_c^\infty\) & Smooth compactly supported functions &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:cinfty]{p.~\pageref*{nt:cinfty}}} \\
+
+\(b\) & Nonzero nonnegative spatial test &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}} \\
+
+\(s_k\) & Rescaled gap \((\nu_k^2-\lambda^2)/(2\lambda)\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:sk]{p.~\pageref*{nt:sk}}} \\
+
+\(s\) & Real spectral variable &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}} \\
+
+\(\delta_s\) & Unit point mass at \(s\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dirac]{p.~\pageref*{nt:dirac}}} \\
+
+\(R_{u,N}\) & Positive spectral row measure &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}} \\
+
+\(R_{u,N}(f)\) & Integral of \(f\) against the row &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Rtest]{p.~\pageref*{nt:Rtest}}} \\
+
+\(W\) & Sufficiently large window constant &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}} \\
+
+\(c_0\) & Lower bound constant for the row &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:c0]{p.~\pageref*{nt:c0}}} \\
+
+\(d\) & Lower relative spatial endpoint &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}} \\
+
+\(e\) & Upper relative spatial endpoint &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:e]{p.~\pageref*{nt:e}}} \\
+
+\(c>0\) & Constant in the band lower bound &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:cband]{p.~\pageref*{nt:cband}}} \\
+
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Geodesics, transforms and estimates}}\\
+\addlinespace
+
+\(SM\) & Unit tangent bundle &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:SM]{p.~\pageref*{nt:SM}}} \\
+
+\(\pi\) & Base projection &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}} \\
+
+\(x\) & Base point or local spatial coordinate &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:x]{p.~\pageref*{nt:x}}} \\
+
+\(v\) & Unit velocity at \(x\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:velocity]{p.~\pageref*{nt:velocity}}} \\
+
+\(t\) & Geodesic or Fourier time &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}} \\
+
+\(\varphi_t\) & Unit-speed geodesic flow &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:flow]{p.~\pageref*{nt:flow}}} \\
+
+\(X\) & Generator of the geodesic flow &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}} \\
+
+\(\iota\) & Velocity reversal &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:reversal]{p.~\pageref*{nt:reversal}}} \\
+
+\(z\) & Initial phase point in \(SM\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:z]{p.~\pageref*{nt:z}}} \\
+
+\(c_z\) & Geodesic with position \(\pi\varphi_tz\) at time \(t\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:cz]{p.~\pageref*{nt:cz}}} \\
+
+\(d_{SM}\) & Fixed Riemannian distance on \(SM\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dsm]{p.~\pageref*{nt:dsm}}} \\
+
+\(e^{its}\) & Kernel of the time Fourier transform &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}} \\
+
+\(i\) & Imaginary unit in Fourier phases &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:imag]{p.~\pageref*{nt:imag}}} \\
+
+\(*\) & Lebesgue convolution &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:convolution]{p.~\pageref*{nt:convolution}}} \\
+
+\(\mathbb R^2\) & Euclidean plane of local coordinates &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Rtwo]{p.~\pageref*{nt:Rtwo}}} \\
+
+\(\zeta\) & Euclidean Fourier variable &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}} \\
+
+\(F\) & Radial spatial Fourier kernel &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}} \\
+
+\(r\) & Coordinate along a Euclidean line &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:rline]{p.~\pageref*{nt:rline}}} \\
+
+\(r^2+x^2\) & Squared Euclidean radius in the line integral &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:rsq]{p.~\pageref*{nt:rsq}}} \\
+
+\(G\) & Line integral of the spatial kernel &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\
+
+\(c_b\) & Positive value \(G(0)\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:cb]{p.~\pageref*{nt:cb}}} \\
+
+\(C\) & Variable positive estimate constant &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(C^{-1}\) & Reciprocal comparison constant & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Cinv]{p.~\pageref*{nt:Cinv}}} \\
+
+\(C_b\) & Estimate constant depending on \(b\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Cb]{p.~\pageref*{nt:Cb}}} \\
+
+\(O(B)\) & Uniform absolute bound by \(CB\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:orders]{p.~\pageref*{nt:orders}}} \\
+
+\(\lesssim\) & Inequality up to a fixed constant &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:lesssim]{p.~\pageref*{nt:lesssim}}} \\
+
+\(o(1)\) & Quantity tending to zero &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:smallo]{p.~\pageref*{nt:smallo}}} \\
+
+\(D\) & Decay exponent &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}} \\
+
+\(C_D\) & Constant depending on the decay exponent &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:CD]{p.~\pageref*{nt:CD}}} \\
+\(O_D\) & Bound with constant depending on \(D\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:OD]{p.~\pageref*{nt:OD}}} \\
+
+\(\beta\) & Coordinate multi-index &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}} \\
+
+\(\partial^\beta\) & Derivative of multi-index \(\beta\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:derivatives]{p.~\pageref*{nt:derivatives}}} \\
+
+\(r\) & Nonnegative derivative order &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:rorder]{p.~\pageref*{nt:rorder}}} \\
+
+\(\partial^r\) & Any derivative of total order \(r\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:partialr]{p.~\pageref*{nt:partialr}}} \\
+
+\(C_r\) & Constant depending on derivative order &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Cr]{p.~\pageref*{nt:Cr}}} \\
+\(N^r\) & Spatial derivative scale of order \(r\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Nr]{p.~\pageref*{nt:Nr}}} \\
+
+\(\|\cdot\|_\infty\) & Supremum norm &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:supnorm]{p.~\pageref*{nt:supnorm}}} \\
+
+\(\|\cdot\|_{C^1}\) & Supremum norm including first derivatives &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Cone]{p.~\pageref*{nt:Cone}}} \\
+
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{The positive lift and local operators}}\\
+\addlinespace
+
+\(h^2\) & Squared semiclassical parameter &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:hsq]{p.~\pageref*{nt:hsq}}} \\
+
+\(P\) & Semiclassical operator \(h^2\Delta/2\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}} \\
+
+\(T^*M\) & Cotangent bundle &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:cotangent]{p.~\pageref*{nt:cotangent}}} \\
+
+\(\xi\) & Cotangent frequency variable &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:covector]{p.~\pageref*{nt:covector}}} \\
+\(|\xi|_g\) & Metric norm of a covector & \mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:gnorm]{p.~\pageref*{nt:gnorm}}} \\
+
+\(\rho\) & Metric length of a covector &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}} \\
+
+\(\rho^2\) & Squared covector length \(2p\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:rhosq]{p.~\pageref*{nt:rhosq}}} \\
+
+\(p\) & Hamiltonian \(\rho^2/2\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+
+\(H_p\) & Hamilton vector field of \(p\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:Hp]{p.~\pageref*{nt:Hp}}} \\
+
+\(\xi^\sharp\) & Metric dual of a covector &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:sharp]{p.~\pageref*{nt:sharp}}} \\
+
+\(\mathcal R\) & Radial projection to \(SM\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:radial]{p.~\pageref*{nt:radial}}} \\
+
+\(q\) & Smooth test function on \(SM\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:qtest]{p.~\pageref*{nt:qtest}}} \\
+
+\(\tilde{q}\) & Degree-zero extension \(q\circ\mathcal R\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:extension]{p.~\pageref*{nt:extension}}} \\
+\(\tilde{Xq}\) & Homogeneous extension of \(Xq\) & \mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:Xqext]{p.~\pageref*{nt:Xqext}}} \\
+
+\(\sigma\) & Common positive probability on \(SM\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+
+\(\theta_i\) & Nonnegative coordinate partition function &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}} \\
+
+\(i\) & Finite coordinate chart index &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:chartindex]{p.~\pageref*{nt:chartindex}}} \\
+
+\(\eta_i\) & Interior chart cutoff &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}} \\
+
+\(U_i\) & Localized eigenfunction as a half-density &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:vi]{p.~\pageref*{nt:vi}}} \\
+
+\(y\) & Spatial integration coordinate &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:ycoord]{p.~\pageref*{nt:ycoord}}} \\
+
+\(g_h\) & \(L^2\)-normalized spatial Gaussian &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:gh]{p.~\pageref*{nt:gh}}} \\
+
+\(g_h^2\) & Gaussian probability density &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:ghsq]{p.~\pageref*{nt:ghsq}}} \\
+
+\(\mathcal T_h\) & Gaussian window transform &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:transform]{p.~\pageref*{nt:transform}}} \\
+
+\(\tilde{\sigma}_h\) & Unnormalized cotangent measure &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:musigma]{p.~\pageref*{nt:musigma}}} \\
+
+\(m_h\) & Mass \(1+O(h)\) of that measure &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:mass]{p.~\pageref*{nt:mass}}} \\
+\(m_h^{1/2}\) & Square root of the cotangent mass & \mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:massroot]{p.~\pageref*{nt:massroot}}} \\
+
+\(m_h^{-1}\) & Reciprocal of the cotangent mass \(m_h\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:massinverse]{p.~\pageref*{nt:massinverse}}} \\
+
+\(\mathcal R_*\) & Pushforward by radial projection &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:pushforward]{p.~\pageref*{nt:pushforward}}} \\
+
+\(g^{ab}\) & Inverse metric coefficients &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:gab]{p.~\pageref*{nt:gab}}} \\
+
+\(a\) & First summed coordinate index & \mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:abindices]{p.~\pageref*{nt:abindices}}} \\
+\(b\) & Second summed coordinate index & \mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:bindex]{p.~\pageref*{nt:bindex}}} \\
+
+\(L^2_y\) & Square-integrable functions of \(y\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:Ltwoy]{p.~\pageref*{nt:Ltwoy}}} \\
+
+\(\nabla\) & Gradient &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:gradient]{p.~\pageref*{nt:gradient}}} \\
+
+\(\nabla^2\) & Hessian &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:hessian]{p.~\pageref*{nt:hessian}}} \\
+
+\(a\) & Compactly supported local phase symbol &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:asymbol]{p.~\pageref*{nt:asymbol}}} \\
+
+\(\operatorname{Op}_h^w\) & Weyl quantization &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:weyl]{p.~\pageref*{nt:weyl}}} \\
+
+\(B\) & Size bound for a local amplitude &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:amplitudebound]{p.~\pageref*{nt:amplitudebound}}} \\
+
+\(h^{-r/2}\) & Scale for derivatives of order \(r\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:scaledder]{p.~\pageref*{nt:scaledder}}} \\
+
+\(Z\) & Phase coordinate \((x,\xi)\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}} \\
+
+\(G_h\) & Gaussian in four phase coordinates &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:phasegauss]{p.~\pageref*{nt:phasegauss}}} \\
+
+\(a_h\) & Gaussian smoothing \(G_h*a\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:ah]{p.~\pageref*{nt:ah}}} \\
+
+\(B_1\) & Coefficient of the Hamilton vector field &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:B1]{p.~\pageref*{nt:B1}}} \\
+
+\(Z'\) & Integration variable in phase space &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:Zprime]{p.~\pageref*{nt:Zprime}}} \\
+
+\(V_0\) & Fixed potential in half-density coordinates &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:V0]{p.~\pageref*{nt:V0}}} \\
+
+\([P,A]\) & Commutator \(PA-AP\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:commutator]{p.~\pageref*{nt:commutator}}} \\
+
+\(O_{L^2\to L^2}\) & Error measured in operator norm &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:operatorerror]{p.~\pageref*{nt:operatorerror}}} \\
+
+\(z\) & Coordinate midpoint \((x+y)/2\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:midpoint]{p.~\pageref*{nt:midpoint}}} \\
+
+\(\xi_b\) & Covector component of index \(b\) &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:xib]{p.~\pageref*{nt:xib}}} \\
+
+\(a_i\) & Chart symbols in the cancellation estimate &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:ai]{p.~\pageref*{nt:ai}}} \\
+
+\(L\) & Coordinate change on an overlap &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:Lchange]{p.~\pageref*{nt:Lchange}}} \\
+
+\(DL\) & Differential of the coordinate change &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:DLdiff]{p.~\pageref*{nt:DLdiff}}} \\
+
+\(D_L(x,y)\) & Differential averaged along the coordinate segment &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:DLchange]{p.~\pageref*{nt:DLchange}}} \\
+
+\(\chi_0\) & Radial cutoff around the unit shell &
+\mbox{\S\ref{sec:lift}} & \mbox{\hyperref[nt:radcut]{p.~\pageref*{nt:radcut}}} \\
+
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Spectral approximation}}\\
+\addlinespace
+
+\(T\) & Fourier time bound &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+
+\(a\) & Bounded measurable time test &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}} \\
+
+\(f\) & Fourier transform of the time test &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+
+\(c_1\) & Admissible logarithmic time coefficient &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:ctime]{p.~\pageref*{nt:ctime}}} \\
+
+\(\epsilon\) & Positive spectral approximation exponent &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:epsilon]{p.~\pageref*{nt:epsilon}}} \\
+
+\(K_N\) & Normalized spatial spectral kernel &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:KN]{p.~\pageref*{nt:KN}}} \\
+
+\(C_{r,D}\) & Kernel derivative and decay constant &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:CrD]{p.~\pageref*{nt:CrD}}} \\
+
+\(|\xi|_x\) & Metric covector norm at \(x\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:normx]{p.~\pageref*{nt:normx}}} \\
+
+\(\det g(y)\) & Metric determinant at \(y\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:detg]{p.~\pageref*{nt:detg}}} \\
+
+\(\chi\) & Smooth energy cutoff near \(1/2\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:energy]{p.~\pageref*{nt:energy}}} \\
+
+\(\chi(P)\) & Spectral cutoff operator &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:chiP]{p.~\pageref*{nt:chiP}}} \\
+
+\(e^{itP/h}\) & Unitary propagator &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:propagator]{p.~\pageref*{nt:propagator}}} \\
+
+\(\mathbb Z\) & Integers & \mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:integers]{p.~\pageref*{nt:integers}}} \\
+\(\mathbb Z^2\) & Two-dimensional Fourier lattice & \mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:Ztwo]{p.~\pageref*{nt:Ztwo}}} \\
+\(\ell\) & Two-dimensional Fourier lattice index &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}} \\
+
+\(f_\ell\) & Local kernel Fourier coefficient &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:fl]{p.~\pageref*{nt:fl}}} \\
+
+\(g_\ell\) & Localized Fourier exponential &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:gl]{p.~\pageref*{nt:gl}}} \\
+
+\(\exp(tH_p)\) & Hamiltonian flow &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:hamflow]{p.~\pageref*{nt:hamflow}}} \\
+
+\(x_t\) & Base point of the Hamiltonian trajectory &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:xt]{p.~\pageref*{nt:xt}}} \\
+\(h^j\) & Semiclassical expansion factor at order \(j\) & \mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:hj]{p.~\pageref*{nt:hj}}} \\
+
+\(\delta\) & Symbol exponent between \(\alpha\) and \(1/2\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}} \\
+
+\(S_\delta\) & Semiclassical symbol class &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:Sdelta]{p.~\pageref*{nt:Sdelta}}} \\
+
+\(J_0\) & Truncation order of the symbol expansion &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:Jorder]{p.~\pageref*{nt:Jorder}}} \\
+\(h^{J_0(1-2\delta)}\) & Power in the truncated remainder & \mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:remainderpower]{p.~\pageref*{nt:remainderpower}}} \\
+
+\(C_{J_0}\) & Constant for the truncated expansion &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:CJ]{p.~\pageref*{nt:CJ}}} \\
+
+\(C_{j,r}\) & Constant at expansion order \(j\) and derivative order \(r\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:Cjr]{p.~\pageref*{nt:Cjr}}} \\
+
+\(hN^2\) & Composition scale \(\lambda^{2\alpha-1}\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:hNsq]{p.~\pageref*{nt:hNsq}}} \\
+
+\(Q_h\) & Integrated principal symbol on the annulus &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:Qh]{p.~\pageref*{nt:Qh}}} \\
+\(e^{C_rT}\) & Growth factor for derivatives of order \(r\) & \mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:expCrT]{p.~\pageref*{nt:expCrT}}} \\
+\(e^{CT}\) & Common growth factor for finitely many orders & \mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:expCT]{p.~\pageref*{nt:expCT}}} \\
+
+\(\sqrt h N\) & Gaussian smoothing scale \(\lambda^{\alpha-1/2}\) &
+\mbox{\S\ref{sec:row}} & \mbox{\hyperref[nt:sqrthN]{p.~\pageref*{nt:sqrthN}}} \\
+
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Geometric separation and return times}}\\
+\addlinespace
+
+\(I_1\) & First bounded time interval &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Ione]{p.~\pageref*{nt:Ione}}} \\
+
+\(I_2\) & Second bounded time interval &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Itwo]{p.~\pageref*{nt:Itwo}}} \\
+
+\(z\) & Initial vector of the first arc &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:zfirst]{p.~\pageref*{nt:zfirst}}} \\
+
+\(z'\) & Initial vector of the second arc &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:zsecond]{p.~\pageref*{nt:zsecond}}} \\
+\(\varphi_s\) & Geodesic flow at the second arc time & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:flows]{p.~\pageref*{nt:flows}}} \\
+
+\(q\) & Direct and reversed separation threshold &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}} \\
+
+\(E\) & Measurable set of separated time pairs &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}} \\
+
+\(f_1\) & Graph function of the first arc &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:graphone]{p.~\pageref*{nt:graphone}}} \\
+
+\(f_2\) & Graph function of the second arc &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:graphtwo]{p.~\pageref*{nt:graphtwo}}} \\
+
+\(r_0\) & Height and slope discrepancy of two arcs &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:discrepancy]{p.~\pageref*{nt:discrepancy}}} \\
+
+\(c_2\) & Small comparison constant for graph data &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:c2]{p.~\pageref*{nt:c2}}} \\
+
+\(v\) & Positive sublevel parameter for graph separation &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:sublevel]{p.~\pageref*{nt:sublevel}}} \\
+
+\(l\) & Half-length of a short return interval &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:l]{p.~\pageref*{nt:l}}} \\
+
+\(M_0\) & Exponent bounding flow derivatives &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:M0]{p.~\pageref*{nt:M0}}} \\
+
+\(\sigma_0\) & Logarithmic averaging coefficient &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:sigma0]{p.~\pageref*{nt:sigma0}}} \\
+
+\(S\) & Averaging half-length \(\sigma_0H\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}} \\
+
+\(\eta\) & Growth exponent \(M_0\sigma_0/\alpha\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:etaexp]{p.~\pageref*{nt:etaexp}}} \\
+
+\(e^{M_0S}\) & Growth factor over the averaging half-interval & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:expM0S]{p.~\pageref*{nt:expM0S}}} \\
+\(N^\eta\) & Equivalent power of the spatial scale &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:flowgrowth]{p.~\pageref*{nt:flowgrowth}}} \\
+
+\(N^{-3/4}\) & Chosen phase separation threshold &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:qscale]{p.~\pageref*{nt:qscale}}} \\
+
+\(t_0\) & Center of a return interval &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:t0]{p.~\pageref*{nt:t0}}} \\
+
+\(B\) & Nonnegative short-interval weight &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:B]{p.~\pageref*{nt:B}}} \\
+
+\(C_*\) & Fixed \(C^1\) bound for \(B\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Cstar]{p.~\pageref*{nt:Cstar}}} \\
+
+\(y\) & Initial phase point for the averaged return &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:yphase]{p.~\pageref*{nt:yphase}}} \\
+
+\(w\) & Geodesic averaging time &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}} \\
+\(\varphi_w\) & Flow at averaging time \(w\) & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:floww]{p.~\pageref*{nt:floww}}} \\
+\(\varphi_{w+t/2}\) & Flow at the midpoint time & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:flowmid]{p.~\pageref*{nt:flowmid}}} \\
+
+\(t_1\) & Time of a direct near encounter &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:t1]{p.~\pageref*{nt:t1}}} \\
+
+\(\omega_y\) & Contact covector on \(SM\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:contact]{p.~\pageref*{nt:contact}}} \\
+
+\(V\) & Tangent vector in \(T_ySM\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+
+\(d\pi_y\) & Differential of base projection &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:dpi]{p.~\pageref*{nt:dpi}}} \\
+
+\(\operatorname{Exp}_y\) & Exponential chart of the phase metric &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Exp]{p.~\pageref*{nt:Exp}}} \\
+\(\operatorname{Exp}_y^{-1}\) & Local inverse of the phase exponential map & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Expinv]{p.~\pageref*{nt:Expinv}}} \\
+
+\(t_*\) & Return time adjusted to the contact plane &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:tstar]{p.~\pageref*{nt:tstar}}} \\
+
+\(\xi\) & Initial contact-plane displacement &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}} \\
+
+\(\ker\omega_y\) & Contact plane at \(y\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:contactplane]{p.~\pageref*{nt:contactplane}}} \\
+
+\(\mathbf n\) & Parallel unit normal along the geodesic &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:normal]{p.~\pageref*{nt:normal}}} \\
+
+\(J\) & Scalar perpendicular Jacobi field &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}} \\
+
+\(v\) & Time displacement \(t-t_*\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}} \\
+
+\(\exp_x\) & Surface exponential map at \(x\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:expbase]{p.~\pageref*{nt:expbase}}} \\
+
+\(N^{-3/5}\) & Time cutoff for the normal coordinate expansion &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:vscale]{p.~\pageref*{nt:vscale}}} \\
+
+\(\dot c_y(w)\) & Unit tangent vector at time \(w\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:cdot]{p.~\pageref*{nt:cdot}}} \\
+
+\(\epsilon'\) & Positive line approximation exponent &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:epsprime]{p.~\pageref*{nt:epsprime}}} \\
+\(N^{-\epsilon'}\) & Uniform line approximation error scale & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:linepower]{p.~\pageref*{nt:linepower}}} \\
+
+\(G_-\) & Negative part \(\max\{-G,0\}\) &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Gminus]{p.~\pageref*{nt:Gminus}}} \\
+
+\(b_0\) & Radius on which \(G_-\) vanishes &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:b0]{p.~\pageref*{nt:b0}}} \\
+
+\(U\) & Absolute value of the Jacobi field &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}} \\
+\(U''\) & Second derivative on a sign interval of \(J\) & \mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:Udd]{p.~\pageref*{nt:Udd}}} \\
+
+\(a_0\) & Lower endpoint of a multiplicative shell &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:shelllevel]{p.~\pageref*{nt:shelllevel}}} \\
+
+\(\operatorname{arcosh}(2)/\kappa\) & Upper bound for time in a shell on one branch &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:shelltime]{p.~\pageref*{nt:shelltime}}} \\
+
+\(2^jb_0/N\) & Dyadic lower shell level &
+\mbox{\S\ref{sec:geometry}} & \mbox{\hyperref[nt:dyadiclevel]{p.~\pageref*{nt:dyadiclevel}}} \\
+
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Fourier minorant and logarithmic averaging}}\\
+\addlinespace
+
+\(W_0\) & Fixed Fourier minorant half-width &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:W0]{p.~\pageref*{nt:W0}}} \\
+
+\(\mathbf1_I\) & Indicator of an interval &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:indicator]{p.~\pageref*{nt:indicator}}} \\
+
+\(k_0\) & Smooth even probability density &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:bump]{p.~\pageref*{nt:bump}}} \\
+
+\(u_0\) & Auxiliary variable \(1-4r^2\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:bumpvar]{p.~\pageref*{nt:bumpvar}}} \\
+\(k_0''\) & Second derivative of the probability density & \mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:kdd]{p.~\pageref*{nt:kdd}}} \\
+
+\(C_0\) & Constant in \(k_0''\geq-C_0k_0\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:C0]{p.~\pageref*{nt:C0}}} \\
+\(W_0^2\) & Squared half-width exceeding \(2C_0\) & \mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:W0sq]{p.~\pageref*{nt:W0sq}}} \\
+
+\(g_0\) & Fourier transform of \(k_0\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:g0]{p.~\pageref*{nt:g0}}} \\
+
+\(f\) & Fourier minorant \((1-s^2/W_0^2)g_0(s)^2\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:minorantf]{p.~\pageref*{nt:minorantf}}} \\
+
+\(a\) & Nonnegative time test of the minorant &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:minoranta]{p.~\pageref*{nt:minoranta}}} \\
+
+\(\tau\) & Fourier time coefficient chosen after \(\sigma_0\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}} \\
+
+\(T=\tau H\) & Chosen Fourier time half-length &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:Tlog]{p.~\pageref*{nt:Tlog}}} \\
+
+\(Q_T\) & Integrated return kernel on \(SM\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:QT]{p.~\pageref*{nt:QT}}} \\
+\(e^{M_0T}\) & Flow growth factor over Fourier time & \mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:expM0T]{p.~\pageref*{nt:expM0T}}} \\
+
+\(\psi_j\) & Time partition function centered at \(jl\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:partition]{p.~\pageref*{nt:partition}}} \\
+\(\psi_0\) & Central partition function, equal to one near zero & \mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:psi0]{p.~\pageref*{nt:psi0}}} \\
+
+\(B_j\) & Partitioned time test \(\psi_j(t)a(t/T)\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:Bj]{p.~\pageref*{nt:Bj}}} \\
+
+\(B_0\) & Central time weight &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:Bzero]{p.~\pageref*{nt:Bzero}}} \\
+
+\(C_3\) & Constant bounding the noncentral loss &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:C3]{p.~\pageref*{nt:C3}}} \\
+
+\(W_0/\tau\) & Sufficient window constant for the row &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:Wchoice]{p.~\pageref*{nt:Wchoice}}} \\
+
+\(c_ba(0)/(4\tau)\) & Chosen row lower bound constant &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:c0choice]{p.~\pageref*{nt:c0choice}}} \\
+
+\(b_*\) & Smooth minorant of the relative spatial band &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:bstar]{p.~\pageref*{nt:bstar}}} \\
+
+\(R^{b_*}_{u,N}\) & Spectral row for the weight \(b_*\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:Rstar]{p.~\pageref*{nt:Rstar}}} \\
+
+\(\Delta_k\) & Ordinary output frequency gap \(\nu_k-\lambda\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:gap]{p.~\pageref*{nt:gap}}} \\
+
+\(M_i\) & Connected component of \(M\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:Mi]{p.~\pageref*{nt:Mi}}} \\
+
+\(p_i\) & Relative volume \(m(M_i)\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:piweight]{p.~\pageref*{nt:piweight}}} \\
+
+\(m_i\) & Eigenfunction mass on \(M_i\) &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:mi]{p.~\pageref*{nt:mi}}} \\
+
+\(m_i/p_i\) & Component row multiplier &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:componentfactor]{p.~\pageref*{nt:componentfactor}}} \\
+
+\(\sum_i m_i\) & Sum of all component masses, equal to one &
+\mbox{\S\ref{sec:proof}} & \mbox{\hyperref[nt:masssum]{p.~\pageref*{nt:masssum}}} \\
+
+\end{longtable}
+
+\end{document}
